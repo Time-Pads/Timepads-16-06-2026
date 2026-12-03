@@ -3254,12 +3254,23 @@ padding: 0;
 {%- else -%}
 {%- render 'tiny-script-control' -%}
 {%- endif -%}
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16454175264">
+</script>
+
 <meta name="msvalidate.01" content="4B78D65C8E6C112F952CD628ABC3E87B" />
 </head>
 <body
 id="{{ page_title | handle }}"
 class="template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }} class-{{ page.title | handleize }} {{ settings.default_background }}{% if customer %} customer-logged-in{% endif %} {{ page.title }}"
 >
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+ 
+  gtag('config', 'AW-16454175264');
+</script>
 {%- render 'gtm-body' -%}
 <a class="in-page-link visually-hidden skip-link" href="#MainContent">
 {{- 'general.accessibility.skip_to_content' | t -}}
