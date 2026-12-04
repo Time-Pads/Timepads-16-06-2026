@@ -318,7 +318,7 @@ node.removeAttribute('src');
 } else if (node.tagName === 'IMG' && ++imgCount > imgLimit) {
 node.setAttribute('loading', 'lazy');
 } else if (node.tagName === 'SCRIPT') {
-if (node.src.startsWith('https://www.clarity.ms/') || node.textContent.includes('https://www.clarity.ms/tag/')) return;
+if (node.hasAttribute('data-bypass-lazy') || node.src.startsWith('https://www.clarity.ms/') || node.textContent.includes('https://www.clarity.ms/tag/') || node.src.startsWith('https://www.googletagmanager.com/gtag/js') || node.textContent.includes('AW-16454175264')) return;
 node.setAttribute('data-src', node.src);
 node.removeAttribute('src');
 node.type = 'text/lazyload';
@@ -3255,6 +3255,7 @@ padding: 0;
 {%- render 'tiny-script-control' -%}
 {%- endif -%}
 <meta name="msvalidate.01" content="4B78D65C8E6C112F952CD628ABC3E87B" />
+{%- render 'google-ads-tag' -%}
 </head>
 <body
 id="{{ page_title | handle }}"

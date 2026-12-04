@@ -1,0 +1,42 @@
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16454175264" data-bypass-lazy="true"></script>
+<script data-bypass-lazy="true">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'AW-16454175264');
+</script>
+
+{%- if request.page_type == 'product' -%}
+  <!-- Google tag (gtag.js) event: Product -->
+  <script data-bypass-lazy="true">
+    gtag('event', 'ads_conversion_Product_1', {
+      'value': {{ product.selected_or_first_available_variant.price | divided_by: 100.0 }},
+      'currency': {{ cart.currency.iso_code | json }}
+    });
+  </script>
+{%- endif -%}
+
+{%- if request.page_type == 'cart' -%}
+  <!-- Google tag (gtag.js) event: Shopping Cart -->
+  <script data-bypass-lazy="true">
+    gtag('event', 'ads_conversion_Shopping_Cart_1', {
+      'value': {{ cart.total_price | divided_by: 100.0 }},
+      'currency': {{ cart.currency.iso_code | json }}
+    });
+  </script>
+{%- endif -%}
+
+<script data-bypass-lazy="true">
+  (function () {
+    document.addEventListener('click', function (e) {
+      var checkoutTrigger = e.target && e.target.closest('button[name="checkout"], [name="checkout"], a[href*="/checkout"], #gokwik-buy-now, .gokwik-checkout button, .tp-comfort-btn-checkout');
+      if (checkoutTrigger && typeof window.gtag === 'function') {
+        window.gtag('event', 'begin_checkout', {
+          'currency': {{ cart.currency.iso_code | json }}
+        });
+      }
+    }, { passive: true });
+  })();
+</script>
