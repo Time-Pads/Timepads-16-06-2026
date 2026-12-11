@@ -429,6 +429,7 @@
         "padding_top_mobile": 20,
         "padding_bottom_mobile": 20,
         "title": "Available Across India's Leading Platforms",
+        "single_image_url": "https://cdn.shopify.com/s/files/1/0845/7886/1371/files/Icons.png?v=1796963593",
         "extra_class": "buy-from-us",
         "bg": "palette--light bg--neutral",
         "enable_marquee": false,

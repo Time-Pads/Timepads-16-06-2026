@@ -85,6 +85,23 @@
     filter: drop-shadow(0 1px 2px rgba(0,0,0,0.04));
   }
 
+  .tp-logos-single-{{ sid }} {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 4px 0;
+  }
+
+  .tp-logos-single-img-{{ sid }} {
+    width: 100%;
+    max-width: 1000px;
+    height: auto !important;
+    display: block;
+    margin: 0 auto;
+    object-fit: contain !important;
+  }
+
   @media (max-width: 767px) {
     .tp-logos-container-{{ sid }} {
       padding: 0 10px !important;
@@ -241,7 +258,17 @@
           </h2>
         {%- endif -%}
 
-        {%- if section.blocks.size > 0 -%}
+        {%- if section.settings.single_image_url != blank -%}
+          <div class="tp-logos-single-{{ sid }}">
+            <img
+              src="{{ section.settings.single_image_url | escape }}"
+              alt="{{ section.settings.title | default: 'Available Across India Leading Platforms' | escape }}"
+              class="tp-logos-single-img-{{ sid }}"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+        {%- elsif section.blocks.size > 0 -%}
           {%- if section.settings.enable_marquee -%}
             <div class="logo-bar__wrapper">
               <div class="logo-bar__outer">
@@ -294,6 +321,7 @@
     { "type": "range", "id": "padding_top_mobile",    "min": 0, "max": 100, "default": 18, "step": 2, "unit": "px", "label": "Padding Top Mobile" },
     { "type": "range", "id": "padding_bottom_mobile", "min": 0, "max": 100, "default": 18, "step": 2, "unit": "px", "label": "Padding Bottom Mobile" },
     { "type": "text",   "id": "title",       "label": "Title",           "default": "Available Across India's Leading Platforms" },
+    { "type": "text",   "id": "single_image_url", "label": "Single combined logos image URL", "info": "When set, displays this single image instead of individual logo blocks." },
     { "type": "text",   "id": "extra_class", "label": "Add Extra class" },
     {
       "type": "select", "id": "bg", "label": "Background color", "default": "palette--light bg--neutral",
