@@ -8,15 +8,15 @@
   <div class="product__headline">
     <div class="product__title__wrapper">
       {%- if title_override != blank -%}
-        {%- assign cleaned_title = title_override | strip | append: ' | TIME' | escape -%}
+        {%- assign display_title = title_override | strip | append: ' | TIME' | escape -%}
       {%- else -%}
-        {%- capture cleaned_title -%}{%- render 'clean-product-title', product: product -%}{%- endcapture -%}
+        {%- assign display_title = product.title | strip_html | escape -%}
       {%- endif -%}
       <h1 class="product__title {{ heading_size_class }}">
         {% if template contains 'product' and block %}
-          {{ cleaned_title | strip }}
+          {{ display_title | strip }}
         {% else %}
-          <a href="{{ product.url }}">{{ cleaned_title | strip }}</a>
+          <a href="{{ product.url }}">{{ display_title | strip }}</a>
         {% endif %}
       </h1>
 
