@@ -14,21 +14,28 @@ class DynamicCard extends HTMLElement {
         this.onVariantChange();
       }
     });
-    this.addTocartButton?.addEventListener('click', this.addTocart.bind(this));
+    if (!this.querySelector('[x-data*="productAddButtonForm"]')) {
+      this.addTocartButton?.addEventListener('click', this.addTocart.bind(this));
+    }
     this.select = this.querySelector('select[select]');
     this.querySelector('.select-wrapper')?.addEventListener('click', this.handleClickSelect.bind(this));
   }
   connectedCallback() {
     const fieldsets = this.querySelectorAll('fieldset');
-    fieldsets.forEach((fieldset) => {
-      const checkedInput = fieldset.querySelector('input:checked');
-      if (!checkedInput) {
-        const firstInput = fieldset.querySelector('input');
-        if (firstInput) firstInput.checked = true;
-      }
-    });
-    this.getCurrentSelectedOptions();
-    this.updateSelectedStyles();
+    if (fieldsets.length > 0) {
+      fieldsets.forEach((fieldset) => {
+        const checkedInput = fieldset.querySelector('input:checked');
+        if (!checkedInput) {
+          const firstInput = fieldset.querySelector('input');
+          if (firstInput) firstInput.checked = true;
+        }
+      });
+      this.getCurrentSelectedOptions();
+      this.updateSelectedStyles();
+    } else {
+      this.getcurrentVariant();
+      this.updateForm();
+    }
   }
 
 
@@ -63,7 +70,7 @@ class DynamicCard extends HTMLElement {
   }
 
   toggleAddTocart() {
-    if (this.currentVariant) {
+    if (this.currentVariant && this.currentVariant.available !== false) {
       this.addTocartButton?.removeAttribute('disabled');
     } else {
       this.addTocartButton?.setAttribute('disabled', '');
@@ -91,9 +98,23 @@ class DynamicCard extends HTMLElement {
   }
 
   getcurrentVariant() {
-    this.currentVariant = this.getVariantsData().find((variant) =>
-      variant.options.every((option, index) => this.currentOptions[index] === option)
-    );
+    const variants = this.getVariantsData();
+    const fieldsets = this.querySelectorAll('fieldset');
+    if (fieldsets.length > 0) {
+      this.currentVariant = variants.find((variant) =>
+        variant.options.every((option, index) => this.currentOptions[index] === option)
+      );
+      return;
+    }
+    const checkedRadio =
+      this.querySelector('.tp-perf-card__radio-input:checked') ||
+      this.querySelector('input[type="radio"]:checked');
+    if (checkedRadio) {
+      const vid = checkedRadio.getAttribute('data-variant-id') || checkedRadio.value;
+      this.currentVariant = variants.find((v) => String(v.id) === String(vid));
+    } else {
+      this.currentVariant = variants.find((v) => v.available !== false) || variants[0];
+    }
   }
 
   updateSelectedStyles() {
@@ -111,7 +132,9 @@ class DynamicCard extends HTMLElement {
     };
 
     if (this.currentVariant) {
-      this.formData.items.push({ id: this.currentVariant.id, quantity: 1 });
+      var qtyEl = this.querySelector('input[name="quantity"]');
+      var qtyVal = qtyEl ? Math.max(1, parseInt(qtyEl.value, 10) || 1) : 1;
+      this.formData.items.push({ id: this.currentVariant.id, quantity: qtyVal });
     }
   }
 
@@ -231,6 +254,13 @@ if (!customElements.get('dynamic-card')) {
           if (String(variants[i].id) === String(variantId)) { v = variants[i]; break; }
         }
         if (!v) return;
+        if (atcBtn) {
+          if (v.available === false) {
+            atcBtn.setAttribute('disabled', 'disabled');
+          } else {
+            atcBtn.removeAttribute('disabled');
+          }
+        }
         var curEl = card.querySelector('[data-tp-current]');
         var compEl = card.querySelector('[data-tp-compare]');
         var discEl = card.querySelector('[data-tp-discount]');
