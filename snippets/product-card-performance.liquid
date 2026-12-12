@@ -392,11 +392,30 @@
 
     {%- liquid
 
+      assign j_badge = product.metafields.judgeme.badge | default: ''
+      assign j_rating = ''
+      assign j_count = 0
+      if j_badge contains "data-average-rating='"
+        assign j_rating = j_badge | split: "data-average-rating='" | last | split: "'" | first
+      elsif j_badge contains 'data-average-rating="'
+        assign j_rating = j_badge | split: 'data-average-rating="' | last | split: '"' | first
+      endif
+      if j_badge contains "data-number-of-reviews='"
+        assign j_count = j_badge | split: "data-number-of-reviews='" | last | split: "'" | first | plus: 0
+      elsif j_badge contains 'data-number-of-reviews="'
+        assign j_count = j_badge | split: 'data-number-of-reviews="' | last | split: '"' | first | plus: 0
+      endif
+
       assign rating_val = product.metafields.reviews.rating.value.rating | default: product.metafields.reviews.rating.value | default: ''
 
       assign rating_cnt = product.metafields.reviews.rating_count | default: 0
 
       assign rating_cnt_num = rating_cnt | plus: 0
+
+      if j_count > 0 and j_rating != blank
+        assign rating_val = j_rating | plus: 0.0
+        assign rating_cnt_num = j_count
+      endif
 
     -%}
 
