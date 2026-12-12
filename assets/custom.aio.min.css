@@ -19670,10 +19670,16 @@ body [id^="tp-recommended-"] .variant-radio-input:checked + .tp-variant-card.tp-
     padding: 6px 2px !important;
   }
   .tp-perf-card__variants-grid--three .tp-variant-card .variant-name {
-    font-size: 8.5px !important;
-    gap: 2px !important;
-    flex-wrap: wrap !important;
+    font-size: 9px !important;
+    flex-direction: column !important;
+    gap: 1px !important;
+    flex-wrap: nowrap !important;
     white-space: normal !important;
     line-height: 1.15 !important;
+  }
+  .tp-perf-card__variants-grid--three .tp-variant-card .variant-name span {
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.01em !important;
   }
 }
