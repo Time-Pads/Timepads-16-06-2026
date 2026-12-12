@@ -777,7 +777,7 @@
 
               data-selected-value-data-value="{{ current_variant.id }}"
 
-              {% if current_sold_out %}disabled="disabled"{% endif %}
+              {% if current_sold_out %}disabled="disabled" style="display:none;"{% endif %}
 
               aria-label="{% if current_sold_out %}Out of Stock{% else %}ADD TO CART{% endif %}"
 
@@ -797,6 +797,20 @@
 
               </span>
 
+            </button>
+
+            <button
+              type="button"
+              class="tp-perf-card__notify-btn"
+              data-tp-notify-trigger
+              data-notify-product="{{ product.title | escape }}"
+              data-notify-variant="{{ current_variant.title | escape }}"
+              data-notify-variant-id="{{ current_variant.id }}"
+              data-notify-base-url="{{ product.url }}"
+              data-notify-url="{{ shop.url }}{{ current_variant.url | default: product.url }}"
+              {% unless current_sold_out %}style="display:none;"{% endunless %}
+            >
+              NOTIFY ME
             </button>
 
           {%- endform -%}

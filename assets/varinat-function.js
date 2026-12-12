@@ -72,19 +72,36 @@ class DynamicCard extends HTMLElement {
   toggleAddTocart() {
     var isSoldOut = !(this.currentVariant && this.currentVariant.available !== false);
     this.classList.toggle('tp-perf-card--sold-out', isSoldOut);
+    var notifyBtn = this.querySelector('[data-tp-notify-trigger]');
     if (this.addTocartButton) {
       var textEl = this.addTocartButton.querySelector('.tp-atc-text');
       var iconEl = this.addTocartButton.querySelector('.tp-atc-icon');
       if (isSoldOut) {
         this.addTocartButton.setAttribute('disabled', 'disabled');
         this.addTocartButton.setAttribute('aria-label', 'Sold Out');
+        this.addTocartButton.style.display = notifyBtn ? 'none' : '';
         if (iconEl) iconEl.style.display = 'none';
         if (textEl) textEl.innerHTML = '<span class="mobile-hide">OUT OF STOCK</span><span class="desktop-hide">SOLD OUT</span>';
       } else {
         this.addTocartButton.removeAttribute('disabled');
         this.addTocartButton.setAttribute('aria-label', 'ADD TO CART');
+        this.addTocartButton.style.display = '';
         if (iconEl) iconEl.style.display = '';
         if (textEl) textEl.innerHTML = '<span class="mobile-hide">ADD TO CART</span><span class="desktop-hide">ADD</span>';
+      }
+    }
+    if (notifyBtn) {
+      notifyBtn.style.display = isSoldOut ? '' : 'none';
+      if (this.currentVariant) {
+        var vTitle = (this.currentVariant.options && this.currentVariant.options.length)
+          ? this.currentVariant.options.join(' / ')
+          : '';
+        if (vTitle) notifyBtn.setAttribute('data-notify-variant', vTitle);
+        notifyBtn.setAttribute('data-notify-variant-id', this.currentVariant.id || '');
+        var baseUrl = (notifyBtn.getAttribute('data-notify-base-url') || '').split('?')[0];
+        if (baseUrl && this.currentVariant.id) {
+          notifyBtn.setAttribute('data-notify-url', window.location.origin + baseUrl + '?variant=' + this.currentVariant.id);
+        }
       }
     }
   }
@@ -268,19 +285,32 @@ if (!customElements.get('dynamic-card')) {
         if (!v) return;
         var isSoldOut = (v.available === false);
         card.classList.toggle('tp-perf-card--sold-out', isSoldOut);
+        var notifyBtn = card.querySelector('[data-tp-notify-trigger]');
         if (atcBtn) {
           var textEl = atcBtn.querySelector('.tp-atc-text');
           var iconEl = atcBtn.querySelector('.tp-atc-icon');
           if (isSoldOut) {
             atcBtn.setAttribute('disabled', 'disabled');
             atcBtn.setAttribute('aria-label', 'Sold Out');
+            atcBtn.style.display = notifyBtn ? 'none' : '';
             if (iconEl) iconEl.style.display = 'none';
             if (textEl) textEl.innerHTML = '<span class="mobile-hide">OUT OF STOCK</span><span class="desktop-hide">SOLD OUT</span>';
           } else {
             atcBtn.removeAttribute('disabled');
             atcBtn.setAttribute('aria-label', 'ADD TO CART');
+            atcBtn.style.display = '';
             if (iconEl) iconEl.style.display = '';
             if (textEl) textEl.innerHTML = '<span class="mobile-hide">ADD TO CART</span><span class="desktop-hide">ADD</span>';
+          }
+        }
+        if (notifyBtn) {
+          notifyBtn.style.display = isSoldOut ? '' : 'none';
+          var vTitle = (v.options && v.options.length) ? v.options.join(' / ') : '';
+          if (vTitle) notifyBtn.setAttribute('data-notify-variant', vTitle);
+          notifyBtn.setAttribute('data-notify-variant-id', v.id || '');
+          var baseUrl = (notifyBtn.getAttribute('data-notify-base-url') || '').split('?')[0];
+          if (baseUrl && v.id) {
+            notifyBtn.setAttribute('data-notify-url', window.location.origin + baseUrl + '?variant=' + v.id);
           }
         }
         var cardBadge = card.querySelector('[data-tp-card-badge]');

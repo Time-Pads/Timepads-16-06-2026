@@ -1,0 +1,812 @@
+{%- comment -%}
+  TIMEPADS - "Notify Me When Available" Modal & Google Sheets Integration
+  Rendered once globally via sections/footer.liquid.
+{%- endcomment -%}
+
+<div
+  id="tpNotifyMeModal"
+  class="tp-nm-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="tpNotifyMeTitle"
+  aria-hidden="true"
+  style="display:none;"
+>
+  <div class="tp-nm-backdrop" data-tp-nm-close></div>
+
+  <div class="tp-nm-dialog" tabindex="-1">
+    <button
+      type="button"
+      class="tp-nm-close"
+      data-tp-nm-close
+      aria-label="Close popup"
+    >
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <div class="tp-nm-header">
+      <h2 id="tpNotifyMeTitle" class="tp-nm-title">Notify Me When Available</h2>
+      <p class="tp-nm-subtitle">
+        This product is currently out of stock. Leave your details and we’ll notify you when it’s available again.
+      </p>
+      <div id="tpNmProductSummary" class="tp-nm-product-pill" aria-live="polite"></div>
+    </div>
+
+    <div id="tpNmSuccessBox" class="tp-nm-alert tp-nm-alert--success" role="status" style="display:none;">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+      <span>Thank you! We’ll notify you when this product is back in stock.</span>
+    </div>
+
+    <div id="tpNmErrorBox" class="tp-nm-alert tp-nm-alert--error" role="alert" style="display:none;">
+      Something went wrong. Please try again.
+    </div>
+
+    <form id="tpNotifyMeForm" class="tp-nm-form" novalidate>
+      <input type="hidden" id="tpNmProductInput" name="product" value="">
+      <input type="hidden" id="tpNmProductUrlInput" name="product_url" value="">
+      <input type="hidden" id="tpNmVariantIdInput" name="variant_id" value="">
+
+      <div class="tp-nm-field">
+        <label for="tpNmName" class="tp-nm-label">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Full Name <span class="tp-nm-req">*</span></span>
+        </label>
+        <input
+          type="text"
+          id="tpNmName"
+          name="name"
+          class="tp-nm-input"
+          placeholder="Enter your full name"
+          autocomplete="name"
+          required
+        >
+        <span class="tp-nm-error" id="tpNmNameError" aria-live="polite"></span>
+      </div>
+
+      <div class="tp-nm-field">
+        <label for="tpNmEmail" class="tp-nm-label">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>Email Address <span class="tp-nm-req">*</span></span>
+        </label>
+        <input
+          type="email"
+          id="tpNmEmail"
+          name="email"
+          class="tp-nm-input"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+        <span class="tp-nm-error" id="tpNmEmailError" aria-live="polite"></span>
+      </div>
+
+      <div class="tp-nm-field">
+        <label for="tpNmPhone" class="tp-nm-label">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Mobile Number <span class="tp-nm-req">*</span></span>
+        </label>
+        <div class="tp-nm-phone-wrap">
+          <span class="tp-nm-country-code">IN (+91)</span>
+          <input
+            type="tel"
+            id="tpNmPhone"
+            name="phone"
+            class="tp-nm-input tp-nm-phone-input"
+            placeholder="10-digit mobile number"
+            inputmode="numeric"
+            maxlength="10"
+            autocomplete="tel-national"
+            required
+          >
+        </div>
+        <span class="tp-nm-error" id="tpNmPhoneError" aria-live="polite"></span>
+      </div>
+
+      <div class="tp-nm-field" id="tpNmVariantField">
+        <label for="tpNmVariant" class="tp-nm-label">
+          <span>Size / Variant</span>
+        </label>
+        <input
+          type="text"
+          id="tpNmVariant"
+          name="variant"
+          class="tp-nm-input tp-nm-input--readonly"
+          readonly
+        >
+        <span class="tp-nm-error" id="tpNmVariantError" aria-live="polite"></span>
+      </div>
+
+      <div class="tp-nm-qty-row">
+        <label for="tpNmQtyInput" class="tp-nm-qty-label">Quantity</label>
+        <div class="tp-nm-qty-stepper">
+          <button type="button" class="tp-nm-qty-btn" id="tpNmQtyMinus" aria-label="Decrease quantity">−</button>
+          <input
+            type="number"
+            id="tpNmQtyInput"
+            name="quantity"
+            class="tp-nm-qty-input"
+            value="1"
+            min="1"
+            step="1"
+            aria-label="Quantity"
+          >
+          <button type="button" class="tp-nm-qty-btn" id="tpNmQtyPlus" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <span class="tp-nm-error" id="tpNmQtyError" aria-live="polite"></span>
+
+      <button type="submit" id="tpNmSubmitBtn" class="tp-nm-submit">
+        NOTIFY ME WHEN AVAILABLE
+      </button>
+    </form>
+  </div>
+</div>
+
+<style>
+  .tp-nm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+  .tp-nm-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(2px);
+  }
+  .tp-nm-dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px 22px 22px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+    box-sizing: border-box;
+    font-family: var(--font-body, inherit);
+    color: #18181b;
+    text-align: left;
+  }
+  .tp-nm-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1.5px solid #27272a;
+    background: #ffffff;
+    color: #18181b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .tp-nm-close:hover {
+    background: #f4f4f5;
+  }
+  .tp-nm-close:focus-visible,
+  .tp-nm-input:focus-visible,
+  .tp-nm-qty-btn:focus-visible,
+  .tp-nm-submit:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 2px;
+  }
+  .tp-nm-header {
+    padding-right: 34px;
+    margin-bottom: 16px;
+  }
+  .tp-nm-title {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #111111;
+  }
+  .tp-nm-subtitle {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #52525b;
+  }
+  .tp-nm-product-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #27272a;
+    background: #f4f4f5;
+    border: 1px solid #e4e4e7;
+    border-radius: 8px;
+    padding: 5px 10px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tp-nm-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tp-nm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .tp-nm-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #27272a;
+  }
+  .tp-nm-req {
+    color: #dc2626;
+  }
+  .tp-nm-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #d4d4d8;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #111111;
+    background: #ffffff;
+    box-sizing: border-box;
+    margin: 0;
+  }
+  .tp-nm-input--readonly {
+    background: #fafafa;
+    color: #3f3f46;
+    font-weight: 500;
+  }
+  .tp-nm-input.is-invalid {
+    border-color: #dc2626;
+  }
+  .tp-nm-phone-wrap {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .tp-nm-country-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    height: 42px;
+    border: 1px solid #d4d4d8;
+    border-radius: 10px;
+    background: #fafafa;
+    font-size: 13px;
+    font-weight: 600;
+    color: #27272a;
+    white-space: nowrap;
+    box-sizing: border-box;
+  }
+  .tp-nm-phone-input {
+    flex: 1;
+    min-width: 0;
+  }
+  .tp-nm-qty-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 0;
+  }
+  .tp-nm-qty-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #27272a;
+  }
+  .tp-nm-qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #d4d4d8;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 36px;
+    background: #ffffff;
+  }
+  .tp-nm-qty-btn {
+    width: 34px;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: #18181b;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .tp-nm-qty-btn:hover {
+    background: #f4f4f5;
+  }
+  .tp-nm-qty-input {
+    width: 40px;
+    height: 100%;
+    border: 0;
+    border-left: 1px solid #e4e4e7;
+    border-right: 1px solid #e4e4e7;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #111111;
+    background: #ffffff;
+    -moz-appearance: textfield;
+    margin: 0;
+    padding: 0;
+  }
+  .tp-nm-qty-input::-webkit-outer-spin-button,
+  .tp-nm-qty-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .tp-nm-error {
+    display: none;
+    font-size: 12px;
+    color: #dc2626;
+    line-height: 1.3;
+  }
+  .tp-nm-error.is-visible {
+    display: block;
+  }
+  .tp-nm-submit {
+    width: 100%;
+    height: 46px;
+    margin-top: 6px;
+    border: 0;
+    border-radius: 999px;
+    background: #111111;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .tp-nm-submit:hover:not([disabled]) {
+    background: #27272a;
+  }
+  .tp-nm-submit[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .tp-nm-alert {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+  .tp-nm-alert--success {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+  .tp-nm-alert--error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+  .tp-notify-me-trigger {
+    width: 100%;
+    height: 48px;
+    border-radius: 10px;
+    background: #111111 !important;
+    color: #ffffff !important;
+    border: 1px solid #111111 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tp-notify-me-trigger:hover {
+    background: #27272a !important;
+    border-color: #27272a !important;
+  }
+  .tp-perf-card__notify-btn {
+    width: 100% !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+    background: #111111 !important;
+    color: #ffffff !important;
+    border: 1px solid #111111 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 8px !important;
+    white-space: nowrap !important;
+  }
+  .tp-perf-card__notify-btn:hover {
+    background: #27272a !important;
+    border-color: #27272a !important;
+  }
+  @media (max-width: 480px) {
+    .tp-nm-dialog {
+      padding: 20px 16px 18px;
+      border-radius: 14px;
+    }
+    .tp-nm-title {
+      font-size: 17px;
+    }
+    .tp-perf-card__notify-btn {
+      font-size: 10px !important;
+      padding: 0 6px !important;
+    }
+  }
+</style>
+
+<script>
+(function() {
+  if (window.tpNotifyMeInit) return;
+  window.tpNotifyMeInit = true;
+
+  // =========================================================================
+  // CONFIGURATION: Google Apps Script Web App URL
+  // Update this constant if you redeploy your Google Apps Script Web App.
+  // =========================================================================
+  var GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby66gfc2xcXYHy1faTdi9tzz0zU99LAH-R_rslzWCnoQ7n8dU4XGUCksjQBSIpqOZsi/exec';
+
+  var modal = document.getElementById('tpNotifyMeModal');
+  if (!modal) return;
+
+  var dialog = modal.querySelector('.tp-nm-dialog');
+  var form = document.getElementById('tpNotifyMeForm');
+  var nameInput = document.getElementById('tpNmName');
+  var emailInput = document.getElementById('tpNmEmail');
+  var phoneInput = document.getElementById('tpNmPhone');
+  var variantInput = document.getElementById('tpNmVariant');
+  var variantField = document.getElementById('tpNmVariantField');
+  var productInput = document.getElementById('tpNmProductInput');
+  var productUrlInput = document.getElementById('tpNmProductUrlInput');
+  var variantIdInput = document.getElementById('tpNmVariantIdInput');
+  var qtyInput = document.getElementById('tpNmQtyInput');
+  var qtyMinus = document.getElementById('tpNmQtyMinus');
+  var qtyPlus = document.getElementById('tpNmQtyPlus');
+  var summaryEl = document.getElementById('tpNmProductSummary');
+  var submitBtn = document.getElementById('tpNmSubmitBtn');
+  var successBox = document.getElementById('tpNmSuccessBox');
+  var errorBox = document.getElementById('tpNmErrorBox');
+
+  var lastTriggerEl = null;
+  var isSubmitting = false;
+  var autoCloseTimer = null;
+
+  function setError(inputEl, errorId, msg) {
+    var errEl = document.getElementById(errorId);
+    if (errEl) {
+      errEl.textContent = msg || '';
+      errEl.classList.toggle('is-visible', Boolean(msg));
+    }
+    if (inputEl) {
+      inputEl.classList.toggle('is-invalid', Boolean(msg));
+    }
+  }
+
+  function clearAllErrors() {
+    setError(nameInput, 'tpNmNameError', '');
+    setError(emailInput, 'tpNmEmailError', '');
+    setError(phoneInput, 'tpNmPhoneError', '');
+    setError(variantInput, 'tpNmVariantError', '');
+    setError(qtyInput, 'tpNmQtyError', '');
+    if (errorBox) errorBox.style.display = 'none';
+  }
+
+  function openModal(data, triggerEl) {
+    if (autoCloseTimer) {
+      clearTimeout(autoCloseTimer);
+      autoCloseTimer = null;
+    }
+    lastTriggerEl = triggerEl || document.activeElement;
+    clearAllErrors();
+    if (successBox) successBox.style.display = 'none';
+    if (form) form.style.display = 'flex';
+
+    var prodTitle = (data.product || '').trim();
+    var varTitle = (data.variant || '').trim();
+    var varId = (data.variantId || '').trim();
+    var prodUrl = (data.url || window.location.href).trim();
+    var qty = Math.max(1, parseInt(data.qty, 10) || 1);
+
+    if (varTitle === 'Default Title') varTitle = '';
+
+    productInput.value = prodTitle;
+    productUrlInput.value = prodUrl;
+    variantIdInput.value = varId;
+    variantInput.value = varTitle || 'Standard';
+    qtyInput.value = qty;
+
+    if (variantField) {
+      variantField.style.display = varTitle ? 'flex' : 'none';
+    }
+    if (summaryEl) {
+      summaryEl.textContent = varTitle ? (prodTitle + ' — ' + varTitle) : prodTitle;
+      summaryEl.style.display = prodTitle ? 'inline-block' : 'none';
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'NOTIFY ME WHEN AVAILABLE';
+    }
+    isSubmitting = false;
+
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    setTimeout(function() {
+      if (nameInput) nameInput.focus();
+      else if (dialog) dialog.focus();
+    }, 30);
+  }
+
+  function closeModal() {
+    if (autoCloseTimer) {
+      clearTimeout(autoCloseTimer);
+      autoCloseTimer = null;
+    }
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus();
+    }
+  }
+
+  // Close handlers
+  modal.addEventListener('click', function(e) {
+    if (e.target && e.target.closest('[data-tp-nm-close]')) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') {
+      closeModal();
+    }
+  });
+
+  // Quantity stepper
+  if (qtyMinus) {
+    qtyMinus.addEventListener('click', function() {
+      var val = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1);
+      qtyInput.value = val;
+      setError(qtyInput, 'tpNmQtyError', '');
+    });
+  }
+  if (qtyPlus) {
+    qtyPlus.addEventListener('click', function() {
+      var val = Math.max(1, (parseInt(qtyInput.value, 10) || 1) + 1);
+      qtyInput.value = val;
+      setError(qtyInput, 'tpNmQtyError', '');
+    });
+  }
+
+  // Phone input digits only
+  if (phoneInput) {
+    phoneInput.addEventListener('input', function() {
+      var digits = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+      if (phoneInput.value !== digits) phoneInput.value = digits;
+      setError(phoneInput, 'tpNmPhoneError', '');
+    });
+  }
+  if (nameInput) {
+    nameInput.addEventListener('input', function() { setError(nameInput, 'tpNmNameError', ''); });
+  }
+  if (emailInput) {
+    emailInput.addEventListener('input', function() { setError(emailInput, 'tpNmEmailError', ''); });
+  }
+
+  // Validation & Submit
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (isSubmitting) return;
+
+      clearAllErrors();
+      var valid = true;
+
+      var nameVal = (nameInput.value || '').trim();
+      var emailVal = (emailInput.value || '').trim();
+      var phoneVal = (phoneInput.value || '').replace(/\D/g, '').trim();
+      var variantVal = (variantInput.value || '').trim();
+      var qtyVal = parseInt(qtyInput.value, 10);
+
+      if (!nameVal) {
+        setError(nameInput, 'tpNmNameError', 'Please enter your full name.');
+        valid = false;
+      }
+
+      var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      if (!emailVal || !emailRegex.test(emailVal)) {
+        setError(emailInput, 'tpNmEmailError', 'Please enter a valid email address.');
+        valid = false;
+      }
+
+      if (!/^\d{10}$/.test(phoneVal)) {
+        setError(phoneInput, 'tpNmPhoneError', 'Please enter a valid 10-digit mobile number.');
+        valid = false;
+      }
+
+      if (variantField && variantField.style.display !== 'none' && !variantVal) {
+        setError(variantInput, 'tpNmVariantError', 'Please select a variant.');
+        valid = false;
+      }
+
+      if (isNaN(qtyVal) || qtyVal < 1) {
+        setError(qtyInput, 'tpNmQtyError', 'Quantity must be at least 1.');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      if (!GOOGLE_APPS_SCRIPT_URL || GOOGLE_APPS_SCRIPT_URL.indexOf('https://') !== 0) {
+        if (errorBox) errorBox.style.display = 'flex';
+        return;
+      }
+
+      isSubmitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'SUBMITTING...';
+
+      var payload = {
+        name: nameVal,
+        email: emailVal,
+        phone: '+91 ' + phoneVal,
+        product: productInput.value || '',
+        variant: variantVal || 'Standard',
+        variant_id: variantIdInput.value || '',
+        quantity: qtyVal,
+        product_url: productUrlInput.value || window.location.href
+      };
+
+      fetch(GOOGLE_APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(data) {
+        if (!data || (data.status !== 'success' && data.result !== 'success')) {
+          throw new Error((data && data.message) || 'Submission failed');
+        }
+        form.reset();
+        qtyInput.value = 1;
+        if (successBox) successBox.style.display = 'flex';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'REQUEST SUBMITTED';
+        autoCloseTimer = setTimeout(function() {
+          closeModal();
+        }, 3500);
+      })
+      .catch(function() {
+        if (errorBox) errorBox.style.display = 'flex';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'NOTIFY ME WHEN AVAILABLE';
+        isSubmitting = false;
+      });
+    });
+  }
+
+  // Delegated trigger click handler (PDP + Product Cards)
+  document.addEventListener('click', function(e) {
+    var trigger = e.target && e.target.closest('[data-tp-notify-trigger]');
+    if (!trigger) return;
+    e.preventDefault();
+
+    var qty = trigger.getAttribute('data-notify-qty') || '1';
+    var card = trigger.closest('dynamic-card, .tp-perf-card');
+    if (card) {
+      var cardQtyDisplay = card.querySelector('[data-qty-display]');
+      if (cardQtyDisplay) qty = cardQtyDisplay.textContent;
+    } else {
+      var pForm = trigger.closest('product-form, form[data-product-form], .product__block__buttons');
+      var container = pForm ? pForm.closest('.product-single, .product__wrapper, main') : document;
+      var pdpQtyInput = (container || document).querySelector('input[name="quantity"]');
+      if (pdpQtyInput && pdpQtyInput.value) qty = pdpQtyInput.value;
+    }
+
+    openModal({
+      product: trigger.getAttribute('data-notify-product') || '',
+      variant: trigger.getAttribute('data-notify-variant') || '',
+      variantId: trigger.getAttribute('data-notify-variant-id') || '',
+      url: trigger.getAttribute('data-notify-url') || window.location.href,
+      qty: qty
+    }, trigger);
+  });
+
+  // PDP variant change sync
+  function syncPdpNotifyButton(variant) {
+    var pdpForms = document.querySelectorAll('product-form');
+    pdpForms.forEach(function(pf) {
+      var atcBtn = pf.querySelector('button[data-add-to-cart]');
+      var notifyBtn = pf.querySelector('[data-tp-notify-trigger]');
+      if (!atcBtn || !notifyBtn) return;
+
+      var isSoldOut = variant ? (variant.available === false) : atcBtn.hasAttribute('disabled');
+      atcBtn.style.display = isSoldOut ? 'none' : '';
+      notifyBtn.style.display = isSoldOut ? 'inline-flex' : 'none';
+
+      if (variant) {
+        notifyBtn.setAttribute('data-notify-variant', variant.title || '');
+        notifyBtn.setAttribute('data-notify-variant-id', variant.id || '');
+        var baseUrl = (notifyBtn.getAttribute('data-notify-base-url') || window.location.pathname).split('?')[0];
+        if (variant.id) {
+          notifyBtn.setAttribute('data-notify-url', window.location.origin + baseUrl + '?variant=' + variant.id);
+        }
+      }
+    });
+  }
+
+  document.addEventListener('theme:variant:change', function(evt) {
+    var variant = evt && evt.detail ? evt.detail.variant : null;
+    syncPdpNotifyButton(variant);
+  });
+
+  // Fallback observer on PDP ATC button disabled attribute in case custom script toggles disabled without theme:variant:change
+  document.querySelectorAll('product-form button[data-add-to-cart]').forEach(function(btn) {
+    var obs = new MutationObserver(function() {
+      var pf = btn.closest('product-form');
+      if (!pf) return;
+      var idInput = pf.querySelector('input[name="id"]');
+      var jsonEl = pf.querySelector('script[data-product-json]');
+      var variant = null;
+      if (idInput && jsonEl) {
+        try {
+          var pData = JSON.parse(jsonEl.textContent);
+          if (pData && pData.variants) {
+            variant = pData.variants.find(function(v) { return String(v.id) === String(idInput.value); }) || null;
+          }
+        } catch (err) {}
+      }
+      syncPdpNotifyButton(variant);
+    });
+    obs.observe(btn, { attributes: true, attributeFilter: ['disabled'] });
+  });
+})();
+</script>
