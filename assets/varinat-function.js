@@ -74,13 +74,16 @@ class DynamicCard extends HTMLElement {
     this.classList.toggle('tp-perf-card--sold-out', isSoldOut);
     if (this.addTocartButton) {
       var textEl = this.addTocartButton.querySelector('.tp-atc-text');
+      var iconEl = this.addTocartButton.querySelector('.tp-atc-icon');
       if (isSoldOut) {
         this.addTocartButton.setAttribute('disabled', 'disabled');
-        this.addTocartButton.setAttribute('aria-label', 'Out of Stock');
-        if (textEl) textEl.textContent = 'Out of Stock';
+        this.addTocartButton.setAttribute('aria-label', 'Sold Out');
+        if (iconEl) iconEl.style.display = 'none';
+        if (textEl) textEl.innerHTML = '<span class="mobile-hide">OUT OF STOCK</span><span class="desktop-hide">SOLD OUT</span>';
       } else {
         this.addTocartButton.removeAttribute('disabled');
         this.addTocartButton.setAttribute('aria-label', 'ADD TO CART');
+        if (iconEl) iconEl.style.display = '';
         if (textEl) textEl.innerHTML = '<span class="mobile-hide">ADD TO CART</span><span class="desktop-hide">ADD</span>';
       }
     }
@@ -267,13 +270,16 @@ if (!customElements.get('dynamic-card')) {
         card.classList.toggle('tp-perf-card--sold-out', isSoldOut);
         if (atcBtn) {
           var textEl = atcBtn.querySelector('.tp-atc-text');
+          var iconEl = atcBtn.querySelector('.tp-atc-icon');
           if (isSoldOut) {
             atcBtn.setAttribute('disabled', 'disabled');
-            atcBtn.setAttribute('aria-label', 'Out of Stock');
-            if (textEl) textEl.textContent = 'Out of Stock';
+            atcBtn.setAttribute('aria-label', 'Sold Out');
+            if (iconEl) iconEl.style.display = 'none';
+            if (textEl) textEl.innerHTML = '<span class="mobile-hide">OUT OF STOCK</span><span class="desktop-hide">SOLD OUT</span>';
           } else {
             atcBtn.removeAttribute('disabled');
             atcBtn.setAttribute('aria-label', 'ADD TO CART');
+            if (iconEl) iconEl.style.display = '';
             if (textEl) textEl.innerHTML = '<span class="mobile-hide">ADD TO CART</span><span class="desktop-hide">ADD</span>';
           }
         }

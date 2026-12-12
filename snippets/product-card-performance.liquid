@@ -785,9 +785,9 @@
 
               <span class="btn-state-ready" style="display:flex; align-items:center; gap:6px; justify-content:center;">
 
-                <svg class="tp-atc-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-13z"/><path d="M6 6L5 2H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+                <svg class="tp-atc-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"{% if current_sold_out %} style="display:none"{% endif %}><path d="M6 6h15l-1.5 9h-13z"/><path d="M6 6L5 2H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
 
-                <span class="tp-atc-text">{% if current_sold_out %}Out of Stock{% else %}<span class="mobile-hide">ADD TO CART</span><span class="desktop-hide">ADD</span>{% endif %}</span>
+                <span class="tp-atc-text">{% if current_sold_out %}<span class="mobile-hide">OUT OF STOCK</span><span class="desktop-hide">SOLD OUT</span>{% else %}<span class="mobile-hide">ADD TO CART</span><span class="desktop-hide">ADD</span>{% endif %}</span>
 
               </span>
 

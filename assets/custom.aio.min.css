@@ -19682,4 +19682,9 @@ body [id^="tp-recommended-"] .variant-radio-input:checked + .tp-variant-card.tp-
     line-height: 1.15 !important;
     letter-spacing: -0.01em !important;
   }
+  .tp-perf-card__atc-btn[disabled] {
+    font-size: 10px !important;
+    letter-spacing: 0.02em !important;
+    padding: 0 6px !important;
+  }
 }
