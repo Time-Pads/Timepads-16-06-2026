@@ -597,11 +597,15 @@
 
           >
 
-            {%- if pcp_v_discount > 0 -%}
+            {%- unless variant.available -%}
+
+              <div class="discount variant-discount tp-variant-sold-out-tag">Sold Out</div>
+
+            {%- elsif pcp_v_discount > 0 -%}
 
               <div class="discount variant-discount">{{ pcp_v_discount }}% off</div>
 
-            {%- endif -%}
+            {%- endunless -%}
 
 
 

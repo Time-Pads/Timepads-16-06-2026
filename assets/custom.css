@@ -19699,17 +19699,32 @@ body:has(#drawer-cart.is-open) .tp-sticky-atc {
 }
 
 /* Out of Stock / Sold Out Product Card & Variant Styling */
-.tp-variant-card--sold-out {
+body .tp-perf-card .tp-variant-card.tp-variant-card--sold-out,
+body [id^="tp-recommended-"] .tp-variant-card.tp-variant-card--sold-out {
   background: #f6f5f2 !important;
-  border-color: #e2dfd9 !important;
+  border-color: #dcd8d0 !important;
   position: relative !important;
 }
-.tp-variant-card--sold-out .variant-name,
-.tp-variant-card--sold-out .discount,
-.tp-variant-card--sold-out .variant-discount {
+body .tp-perf-card .tp-variant-card.tp-variant-card--sold-out .variant-name,
+body [id^="tp-recommended-"] .tp-variant-card.tp-variant-card--sold-out .variant-name {
   opacity: 0.45 !important;
 }
-.tp-variant-card--sold-out::after {
+body .tp-perf-card .tp-variant-card.tp-variant-card--sold-out .tp-variant-sold-out-tag,
+body [id^="tp-recommended-"] .tp-variant-card.tp-variant-card--sold-out .tp-variant-sold-out-tag {
+  color: #991b1b !important;
+  background: #fef2f2 !important;
+  border: 1px solid #fecaca !important;
+  border-radius: 999px !important;
+  padding: 1px 6px !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  opacity: 1 !important;
+  white-space: nowrap !important;
+  z-index: 2 !important;
+}
+body .tp-perf-card .tp-variant-card.tp-variant-card--sold-out::after,
+body [id^="tp-recommended-"] .tp-variant-card.tp-variant-card--sold-out::after {
   content: "" !important;
   position: absolute !important;
   inset: 0 !important;
@@ -19718,13 +19733,15 @@ body:has(#drawer-cart.is-open) .tp-sticky-atc {
   background: linear-gradient(
     to top left,
     transparent calc(50% - 0.75px),
-    rgba(120, 113, 108, 0.5) calc(50% - 0.75px),
-    rgba(120, 113, 108, 0.5) calc(50% + 0.75px),
+    rgba(113, 113, 122, 0.55) calc(50% - 0.75px),
+    rgba(113, 113, 122, 0.55) calc(50% + 0.75px),
     transparent calc(50% + 0.75px)
   ) !important;
 }
-.tp-perf-card__radio-input:checked + .tp-variant-card--sold-out,
-.variant-radio-input:checked + .tp-variant-card--sold-out {
+body .tp-perf-card .tp-perf-card__radio-input:checked + .tp-variant-card.tp-variant-card--sold-out,
+body .tp-perf-card .variant-radio-input:checked + .tp-variant-card.tp-variant-card--sold-out,
+body [id^="tp-recommended-"] .tp-perf-card__radio-input:checked + .tp-variant-card.tp-variant-card--sold-out,
+body [id^="tp-recommended-"] .variant-radio-input:checked + .tp-variant-card.tp-variant-card--sold-out {
   border-color: #9ca3af !important;
   background: #efede9 !important;
   box-shadow: 0 0 0 1px rgba(107, 114, 128, 0.14) inset !important;
