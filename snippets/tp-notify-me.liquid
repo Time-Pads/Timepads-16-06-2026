@@ -712,7 +712,7 @@
         return res.json();
       })
       .then(function(data) {
-        if (!data || (data.status !== 'success' && data.result !== 'success')) {
+        if (!data || (data.success !== true && data.status !== 'success' && data.result !== 'success')) {
           throw new Error((data && data.message) || 'Submission failed');
         }
         form.reset();
