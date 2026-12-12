@@ -19723,21 +19723,6 @@ body [id^="tp-recommended-"] .tp-variant-card.tp-variant-card--sold-out .tp-vari
   white-space: nowrap !important;
   z-index: 2 !important;
 }
-body .tp-perf-card .tp-variant-card.tp-variant-card--sold-out::after,
-body [id^="tp-recommended-"] .tp-variant-card.tp-variant-card--sold-out::after {
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  pointer-events: none !important;
-  border-radius: inherit !important;
-  background: linear-gradient(
-    to top left,
-    transparent calc(50% - 0.75px),
-    rgba(113, 113, 122, 0.55) calc(50% - 0.75px),
-    rgba(113, 113, 122, 0.55) calc(50% + 0.75px),
-    transparent calc(50% + 0.75px)
-  ) !important;
-}
 body .tp-perf-card .tp-perf-card__radio-input:checked + .tp-variant-card.tp-variant-card--sold-out,
 body .tp-perf-card .variant-radio-input:checked + .tp-variant-card.tp-variant-card--sold-out,
 body [id^="tp-recommended-"] .tp-perf-card__radio-input:checked + .tp-variant-card.tp-variant-card--sold-out,
