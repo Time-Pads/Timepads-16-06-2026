@@ -19653,3 +19653,27 @@ body [id^="tp-recommended-"] .variant-radio-input:checked + .tp-variant-card.tp-
 .tp-perf-card__atc-btn[disabled] .tp-atc-icon {
   display: none !important;
 }
+
+/* Prevent 3-variant pill text (e.g. 150 g Buy 3) from clipping on mobile */
+.tp-perf-card__variants-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.tp-perf-card__variants-grid--three .tp-variant-card-wrapper,
+.tp-perf-card__variants-grid--three .tp-variant-card {
+  min-width: 0 !important;
+}
+@media (max-width: 767px) {
+  .tp-perf-card__variants-grid--three {
+    gap: 10px 4px !important;
+  }
+  .tp-perf-card__variants-grid--three .tp-variant-card {
+    padding: 6px 2px !important;
+  }
+  .tp-perf-card__variants-grid--three .tp-variant-card .variant-name {
+    font-size: 8.5px !important;
+    gap: 2px !important;
+    flex-wrap: wrap !important;
+    white-space: normal !important;
+    line-height: 1.15 !important;
+  }
+}
