@@ -197,12 +197,12 @@
       },
       "1041923890811411455": {
         "type": "shopify://apps/nector-loyalty-rewards/blocks/floating_widget/1c1144ea-67f0-4232-93c6-0d8fbb8c8d3a",
-        "disabled": false,
+        "disabled": true,
         "settings": {}
       },
       "11349500561483629931": {
         "type": "shopify://apps/notify-back-in-stock-preorder/blocks/app-embed/b399b727-6c85-44fc-9e21-63114bd72054",
-        "disabled": false,
+        "disabled": true,
         "settings": {}
       }
     }
