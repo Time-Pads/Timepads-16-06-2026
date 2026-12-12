@@ -70,10 +70,19 @@ class DynamicCard extends HTMLElement {
   }
 
   toggleAddTocart() {
-    if (this.currentVariant && this.currentVariant.available !== false) {
-      this.addTocartButton?.removeAttribute('disabled');
-    } else {
-      this.addTocartButton?.setAttribute('disabled', '');
+    var isSoldOut = !(this.currentVariant && this.currentVariant.available !== false);
+    this.classList.toggle('tp-perf-card--sold-out', isSoldOut);
+    if (this.addTocartButton) {
+      var textEl = this.addTocartButton.querySelector('.tp-atc-text');
+      if (isSoldOut) {
+        this.addTocartButton.setAttribute('disabled', 'disabled');
+        this.addTocartButton.setAttribute('aria-label', 'Out of Stock');
+        if (textEl) textEl.textContent = 'Out of Stock';
+      } else {
+        this.addTocartButton.removeAttribute('disabled');
+        this.addTocartButton.setAttribute('aria-label', 'ADD TO CART');
+        if (textEl) textEl.innerHTML = '<span class="mobile-hide">ADD TO CART</span><span class="desktop-hide">ADD</span>';
+      }
     }
   }
 
@@ -254,11 +263,38 @@ if (!customElements.get('dynamic-card')) {
           if (String(variants[i].id) === String(variantId)) { v = variants[i]; break; }
         }
         if (!v) return;
+        var isSoldOut = (v.available === false);
+        card.classList.toggle('tp-perf-card--sold-out', isSoldOut);
         if (atcBtn) {
-          if (v.available === false) {
+          var textEl = atcBtn.querySelector('.tp-atc-text');
+          if (isSoldOut) {
             atcBtn.setAttribute('disabled', 'disabled');
+            atcBtn.setAttribute('aria-label', 'Out of Stock');
+            if (textEl) textEl.textContent = 'Out of Stock';
           } else {
             atcBtn.removeAttribute('disabled');
+            atcBtn.setAttribute('aria-label', 'ADD TO CART');
+            if (textEl) textEl.innerHTML = '<span class="mobile-hide">ADD TO CART</span><span class="desktop-hide">ADD</span>';
+          }
+        }
+        var cardBadge = card.querySelector('[data-tp-card-badge]');
+        if (cardBadge) {
+          if (isSoldOut) {
+            cardBadge.classList.add('tp-perf-card__badge--sold');
+            cardBadge.textContent = 'Out of Stock';
+            cardBadge.style.display = '';
+          } else {
+            cardBadge.classList.remove('tp-perf-card__badge--sold');
+            var discPct = (v.compare_at_price && v.compare_at_price > v.price)
+              ? Math.round((v.compare_at_price - v.price) * 100 / v.compare_at_price)
+              : 0;
+            if (discPct > 0) {
+              cardBadge.textContent = discPct + '% OFF';
+              cardBadge.style.display = '';
+            } else {
+              cardBadge.textContent = '';
+              cardBadge.style.display = 'none';
+            }
           }
         }
         var curEl = card.querySelector('[data-tp-current]');

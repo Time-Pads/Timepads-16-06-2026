@@ -19697,3 +19697,59 @@ body:has(#drawer-cart.is-open) .tp-sticky-atc {
     font-size: 9.5px !important;
   }
 }
+
+/* Out of Stock / Sold Out Product Card & Variant Styling */
+.tp-variant-card--sold-out {
+  background: #f6f5f2 !important;
+  border-color: #e2dfd9 !important;
+  position: relative !important;
+}
+.tp-variant-card--sold-out .variant-name,
+.tp-variant-card--sold-out .discount,
+.tp-variant-card--sold-out .variant-discount {
+  opacity: 0.45 !important;
+}
+.tp-variant-card--sold-out::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  border-radius: inherit !important;
+  background: linear-gradient(
+    to top left,
+    transparent calc(50% - 0.75px),
+    rgba(120, 113, 108, 0.5) calc(50% - 0.75px),
+    rgba(120, 113, 108, 0.5) calc(50% + 0.75px),
+    transparent calc(50% + 0.75px)
+  ) !important;
+}
+.tp-perf-card__radio-input:checked + .tp-variant-card--sold-out,
+.variant-radio-input:checked + .tp-variant-card--sold-out {
+  border-color: #9ca3af !important;
+  background: #efede9 !important;
+  box-shadow: 0 0 0 1px rgba(107, 114, 128, 0.14) inset !important;
+}
+.tp-perf-card__badge--sold {
+  background: rgba(24, 24, 27, 0.88) !important;
+  color: #ffffff !important;
+  letter-spacing: 0.03em !important;
+}
+.tp-perf-card--sold-out .tp-perf-card__image {
+  opacity: 0.72;
+  transition: opacity 0.2s ease;
+}
+.tp-perf-card--sold-out .tp-perf-card__qty {
+  opacity: 0.45 !important;
+  pointer-events: none !important;
+}
+.tp-perf-card__atc-btn[disabled] {
+  background: #eae7e1 !important;
+  color: #6e685f !important;
+  border-color: #dad6ce !important;
+  opacity: 1 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
+.tp-perf-card__atc-btn[disabled] .tp-atc-icon {
+  display: none !important;
+}

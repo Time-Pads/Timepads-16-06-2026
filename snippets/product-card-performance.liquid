@@ -42,6 +42,14 @@
 
   endif
 
+  assign current_sold_out = false
+
+  if sold_out or current_variant.available == false
+
+    assign current_sold_out = true
+
+  endif
+
 
 
   assign discount_percent = 0
@@ -66,7 +74,7 @@
 
 
 
-<dynamic-card class="tp-perf-card{% if sold_out %} tp-perf-card--sold-out{% endif %}" data-product-id="{{ product.id }}">
+<dynamic-card class="tp-perf-card{% if current_sold_out %} tp-perf-card--sold-out{% endif %}" data-product-id="{{ product.id }}">
 
   <script type="application/json" data-product-variants>
 
@@ -170,13 +178,17 @@
 
 
 
-    {%- if sold_out -%}
+    {%- if current_sold_out -%}
 
-      <span class="tp-perf-card__badge tp-perf-card__badge--sold">Sold Out</span>
+      <span class="tp-perf-card__badge tp-perf-card__badge--sold" data-tp-card-badge>Out of Stock</span>
 
     {%- elsif discount_percent > 0 -%}
 
-      <span class="tp-perf-card__badge">{{ discount_percent }}% OFF</span>
+      <span class="tp-perf-card__badge" data-tp-card-badge>{{ discount_percent }}% OFF</span>
+
+    {%- else -%}
+
+      <span class="tp-perf-card__badge" data-tp-card-badge style="display:none"></span>
 
     {%- endif -%}
 
@@ -559,6 +571,8 @@
 
             data-variant-id="{{ variant.id }}"
 
+            data-available="{{ variant.available }}"
+
             data-variant-image="{% if v_img != blank %}{{ v_img | image_url: width: 300, format: 'webp', quality: 80 }}{% endif %}"
 
             data-variant-image-srcset="{% if v_img != blank %}{{ v_img | image_url: width: 180, format: 'webp', quality: 80 }} 180w, {{ v_img | image_url: width: 220, format: 'webp', quality: 80 }} 220w, {{ v_img | image_url: width: 260, format: 'webp', quality: 80 }} 260w, {{ v_img | image_url: width: 300, format: 'webp', quality: 80 }} 300w, {{ v_img | image_url: width: 360, format: 'webp', quality: 80 }} 360w{% endif %}"
@@ -575,7 +589,9 @@
 
             for="variant-{{ card_key }}-{{ variant.id }}"
 
-            class="tp-variant-card"
+            class="tp-variant-card{% unless variant.available %} tp-variant-card--sold-out{% endunless %}"
+
+            {% unless variant.available %}aria-label="{{ variant.title | escape }} - Out of Stock"{% endunless %}
 
             style="color: #000000 !important;"
 
@@ -753,17 +769,17 @@
 
               data-selected-value-data-value="{{ current_variant.id }}"
 
-              {% if sold_out %}disabled="disabled"{% endif %}
+              {% if current_sold_out %}disabled="disabled"{% endif %}
 
-              aria-label="{% if sold_out %}Sold Out{% else %}ADD TO CART{% endif %}"
+              aria-label="{% if current_sold_out %}Out of Stock{% else %}ADD TO CART{% endif %}"
 
             >
 
               <span class="btn-state-ready" style="display:flex; align-items:center; gap:6px; justify-content:center;">
 
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-13z"/><path d="M6 6L5 2H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+                <svg class="tp-atc-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-13z"/><path d="M6 6L5 2H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
 
-                {% if sold_out %}Sold Out{% else %}<span class="mobile-hide">ADD TO CART</span><span class="desktop-hide">ADD</span>{% endif %}
+                <span class="tp-atc-text">{% if current_sold_out %}Out of Stock{% else %}<span class="mobile-hide">ADD TO CART</span><span class="desktop-hide">ADD</span>{% endif %}</span>
 
               </span>
 
