@@ -19805,3 +19805,32 @@ body [id^="tp-recommended-"] .tp-perf-card__atc-btn:not([disabled]):hover {
   background-color: #222222 !important;
   border-color: #222222 !important;
 }
+
+/* Prevent long single/2-col variant titles (e.g. combo cards) from overflowing on mobile */
+body .tp-perf-card .tp-perf-card__variants-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+body .tp-perf-card .tp-perf-card__variants-grid--single {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+body .tp-perf-card .tp-perf-card__variants-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+body .tp-perf-card .tp-variant-card-wrapper,
+body .tp-perf-card .tp-variant-card {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+@media (max-width: 767px) {
+  body .tp-perf-card .tp-perf-card__variants-grid:not(.tp-perf-card__variants-grid--three) .tp-variant-card {
+    padding: 8px 6px !important;
+  }
+  body .tp-perf-card .tp-perf-card__variants-grid:not(.tp-perf-card__variants-grid--three) .tp-variant-card .variant-name,
+  body .tp-perf-card .tp-perf-card__variants-grid:not(.tp-perf-card__variants-grid--three) .tp-variant-card .variant-name span {
+    white-space: normal !important;
+    flex-wrap: wrap !important;
+    line-height: 1.25 !important;
+    word-break: break-word !important;
+    text-align: center !important;
+  }
+}
