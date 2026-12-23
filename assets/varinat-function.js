@@ -1,4 +1,4 @@
-﻿class DynamicCard extends HTMLElement {
+class DynamicCard extends HTMLElement {
   constructor() {
     super();
     this.addTocartButton = this.querySelector('button[add-to-cart]');
@@ -215,9 +215,9 @@
     }
 
     // Final HTML
-    const currentPriceHTML = `<span class="current-price">â‚¹${currentPrice}</span>`;
+    const currentPriceHTML = `<span class="current-price">₹${currentPrice}</span>`;
     const compareAtPriceHTML = compareAtPrice > currentPrice
-      ? `<span class="compare-at-price">â‚¹${compareAtPrice}</span>`
+      ? `<span class="compare-at-price">₹${compareAtPrice}</span>`
       : '';
 
     priceElement.innerHTML = currentPriceHTML + compareAtPriceHTML + offerHTML;
@@ -232,16 +232,16 @@ if (!customElements.get('dynamic-card')) {
   customElements.define('dynamic-card', DynamicCard);
 }
 
-// â”€â”€ Global Performance Card Controller (Variants, Price & Quantity) â”€â”€
+// ── Global Performance Card Controller (Variants, Price & Quantity) ──
 (function() {
   if (window.tpPerfCardGlobalInit) return;
   window.tpPerfCardGlobalInit = true;
 
   function formatMoney(cents){
     var rupees = cents / 100;
-    if (rupees % 1 === 0) return 'â‚¹' + rupees;
+    if (rupees % 1 === 0) return '₹' + rupees;
     var s = rupees.toFixed(2).replace(/\.00$/, '');
-    return 'â‚¹' + s;
+    return '₹' + s;
   }
 
   function handleVariantUpdate(target) {

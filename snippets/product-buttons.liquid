@@ -1,4 +1,4 @@
-﻿<!-- /snippets/product-buttons.liquid -->
+<!-- /snippets/product-buttons.liquid -->
 {%- unless product.title contains 'Gift' or product.title contains 'Gift' -%}
   {%- unless product.tags contains 'hide-product' -%} 
 {%- liquid
@@ -79,7 +79,7 @@
                   <span data-add-to-cart-text>
                     {{ button_text }}
                   </span>
-                  {% comment %} <span class="cta__dot">â€¢</span>
+                  {% comment %} <span class="cta__dot">•</span>
                   <span data-button-price class="price-in-home-page">
                     {%- if settings.currency_code_enable -%}
                       {{ current_variant.price | money_with_currency }}
