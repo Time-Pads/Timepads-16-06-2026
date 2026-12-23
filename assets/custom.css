@@ -1,8 +1,8 @@
-/* ============================================================
+﻿/* ============================================================
 
 
 
-   TIMEPADS — custom.css  (optimized)
+   TIMEPADS â€” custom.css  (optimized)
 
 
 
@@ -30,7 +30,7 @@
 
 
 
-/* ── Lazy section spinner ── */
+/* â”€â”€ Lazy section spinner â”€â”€ */
 
 
 
@@ -58,7 +58,7 @@
 
 
 
-/* ── Global spinner ── */
+/* â”€â”€ Global spinner â”€â”€ */
 
 
 
@@ -146,11 +146,11 @@
 
 
 
-/* ── Brand colors ── */
+/* â”€â”€ Brand colors â”€â”€ */
 
 
 
-/* NOTE: Two conflicting body-color rules merged — keeping #e3ced0 (last declared wins) */
+/* NOTE: Two conflicting body-color rules merged â€” keeping #e3ced0 (last declared wins) */
 
 
 
@@ -258,7 +258,7 @@ body .announcement p {
 
 
 
-/* ── Header / Footer ── */
+/* â”€â”€ Header / Footer â”€â”€ */
 
 
 
@@ -430,7 +430,7 @@ ul.footer__menu.footer__menu--underline { margin-left: 0; }
 
 
 
-/* ── Typography ── */
+/* â”€â”€ Typography â”€â”€ */
 
 
 
@@ -574,7 +574,7 @@ body button .btn-state-ready { color: #fff !important; }
 
 
 
-/* ── Navigation ── */
+/* â”€â”€ Navigation â”€â”€ */
 
 
 
@@ -634,7 +634,7 @@ button#read-more-button { font-weight: 900; color: #000; }
 
 
 
-/* ── Lazy-load section visibility ── */
+/* â”€â”€ Lazy-load section visibility â”€â”€ */
 
 
 
@@ -670,7 +670,7 @@ button#read-more-button { font-weight: 900; color: #000; }
 
 
 
-/* ── Breadcrumbs ── */
+/* â”€â”€ Breadcrumbs â”€â”€ */
 
 
 
@@ -782,7 +782,7 @@ button#read-more-button { font-weight: 900; color: #000; }
 
 
 
-/* ── Product grid (shared) ── */
+/* â”€â”€ Product grid (shared) â”€â”€ */
 
 
 
@@ -946,7 +946,7 @@ span.current-price { text-align: center; display: block; }
 
 
 
-/* ── Variant price wrapper ── */
+/* â”€â”€ Variant price wrapper â”€â”€ */
 
 
 
@@ -1038,7 +1038,7 @@ p.variant-price-wrapper span { border: none; }
 
 
 
-/* ── Sale / discount badges ── */
+/* â”€â”€ Sale / discount badges â”€â”€ */
 
 
 
@@ -1342,7 +1342,7 @@ span.product__price--sale { font-size: 22px; font-weight: bold; }
 
 
 
-/* ── Add to cart buttons ── */
+/* â”€â”€ Add to cart buttons â”€â”€ */
 
 
 
@@ -1602,7 +1602,7 @@ button.add-to-cart-button-for-product-card {
 
 
 
-/* ── Keyframes (deduplicated — one copy each) ── */
+/* â”€â”€ Keyframes (deduplicated â€” one copy each) â”€â”€ */
 
 
 
@@ -1766,7 +1766,7 @@ button.add-to-cart-button-for-product-card {
 
 
 
-/* ── Animated text ── */
+/* â”€â”€ Animated text â”€â”€ */
 
 
 
@@ -1838,7 +1838,7 @@ button.add-to-cart-button-for-product-card {
 
 
 
-/* ── Product page ── */
+/* â”€â”€ Product page â”€â”€ */
 
 
 
@@ -2022,7 +2022,7 @@ product-description .product-description-text { margin-bottom: 0; }
 
 
 
-/* ── Free shipping image ── */
+/* â”€â”€ Free shipping image â”€â”€ */
 
 
 
@@ -2054,7 +2054,7 @@ product-description .product-description-text { margin-bottom: 0; }
 
 
 
-/* ── Product recommendation ── */
+/* â”€â”€ Product recommendation â”€â”€ */
 
 
 
@@ -2090,7 +2090,7 @@ product-description .product-description-text { margin-bottom: 0; }
 
 
 
-/* ── Cart ── */
+/* â”€â”€ Cart â”€â”€ */
 
 
 
@@ -2134,7 +2134,7 @@ div#corner-cowi-cart-page-wrapper { margin-top: 7rem; }
 
 
 
-/* ── Fly animation ── */
+/* â”€â”€ Fly animation â”€â”€ */
 
 
 
@@ -2146,7 +2146,7 @@ div#corner-cowi-cart-page-wrapper { margin-top: 7rem; }
 
 
 
-/* ── Popup ── */
+/* â”€â”€ Popup â”€â”€ */
 
 
 
@@ -2186,7 +2186,7 @@ div#corner-cowi-cart-page-wrapper { margin-top: 7rem; }
 
 
 
-/* ── Limited stock urgency ── */
+/* â”€â”€ Limited stock urgency â”€â”€ */
 
 
 
@@ -2202,7 +2202,7 @@ div#corner-cowi-cart-page-wrapper { margin-top: 7rem; }
 
 
 
-/* ── Home collection list ── */
+/* â”€â”€ Home collection list â”€â”€ */
 
 
 
@@ -2354,7 +2354,7 @@ div#corner-cowi-cart-page-wrapper { margin-top: 7rem; }
 
 
 
-/* ── Template index ── */
+/* â”€â”€ Template index â”€â”€ */
 
 
 
@@ -2470,7 +2470,7 @@ body.template-index .js-grid[data-grid-large="4"] { display: flex; justify-conte
 
 
 
-/* ── Collection Page Grid & Product Card ── */
+/* â”€â”€ Collection Page Grid & Product Card â”€â”€ */
 
 
 
@@ -2639,7 +2639,7 @@ body.template-index .js-grid[data-grid-large="4"] { display: flex; justify-conte
 
 
 
-/* ── Performance Product Card (Shared System) ── */
+/* â”€â”€ Performance Product Card (Shared System) â”€â”€ */
 
 
 
@@ -5068,7 +5068,7 @@ input:checked + label > .sidebar__heading-chevron,
 
 
 
-/* ── Collection Sidebar Options Styles ── */
+/* â”€â”€ Collection Sidebar Options Styles â”€â”€ */
 
 
 
@@ -5492,7 +5492,7 @@ input:checked + label > .sidebar__heading-chevron,
 
 
 
-/* ── Active Filters Badges Style ── */
+/* â”€â”€ Active Filters Badges Style â”€â”€ */
 
 
 
@@ -5728,7 +5728,7 @@ input:checked + label > .sidebar__heading-chevron,
 
 
 
-/* ── Template product ── */
+/* â”€â”€ Template product â”€â”€ */
 
 
 
@@ -5824,7 +5824,7 @@ input:checked + label > .sidebar__heading-chevron,
 
 
 
-/* ── Add-to-cart quickview button (Tailwind long class — aliased) ── */
+/* â”€â”€ Add-to-cart quickview button (Tailwind long class â€” aliased) â”€â”€ */
 
 
 
@@ -5908,7 +5908,7 @@ input:checked + label > .sidebar__heading-chevron,
 
 
 
-/* ── Quickview shared ── */
+/* â”€â”€ Quickview shared â”€â”€ */
 
 
 
@@ -5944,7 +5944,7 @@ input:checked + label > .sidebar__heading-chevron,
 
 
 
-/* ── Product card price button ── */
+/* â”€â”€ Product card price button â”€â”€ */
 
 
 
@@ -5964,7 +5964,7 @@ input:checked + label > .sidebar__heading-chevron,
 
 
 
-/* ── Cart status header ── */
+/* â”€â”€ Cart status header â”€â”€ */
 
 
 
@@ -5988,7 +5988,7 @@ input:checked + label > .sidebar__heading-chevron,
 
 
 
-/* ── Category / collection ── */
+/* â”€â”€ Category / collection â”€â”€ */
 
 
 
@@ -6024,7 +6024,7 @@ flickity-carousel .grid__item img { border-radius: 1rem; }
 
 
 
-/* ── Blog / Article ── */
+/* â”€â”€ Blog / Article â”€â”€ */
 
 
 
@@ -6148,7 +6148,7 @@ body .blog__article__content.rte h3 { margin-top: 0; letter-spacing: 0; }
 
 
 
-/* ── Policy pages ── */
+/* â”€â”€ Policy pages â”€â”€ */
 
 
 
@@ -6184,7 +6184,7 @@ body .shopify-policy__container { width: 90%; }
 
 
 
-/* ── GIF section ── */
+/* â”€â”€ GIF section â”€â”€ */
 
 
 
@@ -6196,7 +6196,7 @@ body .shopify-policy__container { width: 90%; }
 
 
 
-/* ── Collection tabs ── */
+/* â”€â”€ Collection tabs â”€â”€ */
 
 
 
@@ -6236,7 +6236,7 @@ body .shopify-policy__container { width: 90%; }
 
 
 
-/* ── WhatsApp icon ── */
+/* â”€â”€ WhatsApp icon â”€â”€ */
 
 
 
@@ -6276,7 +6276,7 @@ body.template-product [data-mobile-sticky-nav] {
 
 
 
-/* ── Search drawer ── */
+/* â”€â”€ Search drawer â”€â”€ */
 
 
 
@@ -6288,7 +6288,7 @@ body.template-product [data-mobile-sticky-nav] {
 
 
 
-/* ── Misc ── */
+/* â”€â”€ Misc â”€â”€ */
 
 
 
@@ -6640,7 +6640,7 @@ p.Paragraph.SCXW149860544.BCX8 span { font-size: 16px; }
 
 
 
-/* ── Narrow breakpoints ── */
+/* â”€â”€ Narrow breakpoints â”€â”€ */
 
 
 
@@ -6828,7 +6828,7 @@ button#quick-add-menu-button-1{
 
 
 
-/* ── Fix PDP Image Carousel Gap ── */
+/* â”€â”€ Fix PDP Image Carousel Gap â”€â”€ */
 
 
 
@@ -6864,7 +6864,7 @@ button#quick-add-menu-button-1{
 
 
 
-/* ── PDP Image Zoom (Desktop Hover + Mobile Double Tap) ── */
+/* â”€â”€ PDP Image Zoom (Desktop Hover + Mobile Double Tap) â”€â”€ */
 
 
 
@@ -6912,7 +6912,7 @@ button#quick-add-menu-button-1{
 
 
 
-/* ── Native Image Loading & Placeholder ── */
+/* â”€â”€ Native Image Loading & Placeholder â”€â”€ */
 
 
 
@@ -6980,7 +6980,7 @@ button#quick-add-menu-button-1{
 
 
 
-/* ── Product Card Preview ── */
+/* â”€â”€ Product Card Preview â”€â”€ */
 
 
 
@@ -7292,7 +7292,7 @@ button#quick-add-menu-button-1{
 
 
 
-/* Desktop — uniform section spacing */
+/* Desktop â€” uniform section spacing */
 
 
 
@@ -7320,11 +7320,11 @@ button#quick-add-menu-button-1{
 
 
 
-/* Hero slideshow — full bleed, no padding */
+/* Hero slideshow â€” full bleed, no padding */
 
 
 
-/* Header and announcement bar — no padding */
+/* Header and announcement bar â€” no padding */
 
 
 
@@ -7360,7 +7360,7 @@ button#quick-add-menu-button-1{
 
 
 
-/* Footer — top only */
+/* Footer â€” top only */
 
 
 
@@ -7476,7 +7476,7 @@ a[href*="shopify.doran.app"] {
 
 
 
-/* ── tp-categories Mobile Spacing Override ── */
+/* â”€â”€ tp-categories Mobile Spacing Override â”€â”€ */
 
 
 
@@ -7780,7 +7780,7 @@ a[href*="shopify.doran.app"] {
 
 
 
-/* ── Newsletter Section Mobile Layout ── */
+/* â”€â”€ Newsletter Section Mobile Layout â”€â”€ */
 
 
 
@@ -8084,7 +8084,7 @@ a[href*="shopify.doran.app"] {
 
 
 
-/* Desktop — uniform section spacing */
+/* Desktop â€” uniform section spacing */
 
 
 
@@ -8112,11 +8112,11 @@ a[href*="shopify.doran.app"] {
 
 
 
-/* Hero slideshow — full bleed, no padding */
+/* Hero slideshow â€” full bleed, no padding */
 
 
 
-/* Header and announcement bar — no padding */
+/* Header and announcement bar â€” no padding */
 
 
 
@@ -8152,7 +8152,7 @@ a[href*="shopify.doran.app"] {
 
 
 
-/* Footer — top only */
+/* Footer â€” top only */
 
 
 
@@ -8264,7 +8264,7 @@ a[href*="shopify.doran.app"] {
 
 
 
-/* ── tp-categories Mobile Spacing Override ── */
+/* â”€â”€ tp-categories Mobile Spacing Override â”€â”€ */
 
 
 
@@ -8568,7 +8568,7 @@ a[href*="shopify.doran.app"] {
 
 
 
-/* ── Newsletter Section Mobile Layout ── */
+/* â”€â”€ Newsletter Section Mobile Layout â”€â”€ */
 
 
 
@@ -8916,7 +8916,7 @@ a[href*="shopify.doran.app"] {
 
 
 
-/* ── Mobile Header Account & Bottom Track Icon ── */
+/* â”€â”€ Mobile Header Account & Bottom Track Icon â”€â”€ */
 
 
 
@@ -8952,7 +8952,7 @@ a[href*="shopify.doran.app"] {
 
 
 
-}/* ── UNIFIED 3-PRODUCT PDP LAYOUT & SPACING SYSTEM ── */
+}/* â”€â”€ UNIFIED 3-PRODUCT PDP LAYOUT & SPACING SYSTEM â”€â”€ */
 
 
 
@@ -11029,7 +11029,7 @@ button[name='add']:not(.loading):not(.is-loading) .svg-loader {
 
 
 
-/* ── Site Header Background Color ── */
+/* â”€â”€ Site Header Background Color â”€â”€ */
 
 
 
@@ -11449,7 +11449,7 @@ button[name='add']:not(.loading):not(.is-loading) .svg-loader {
 
 
 
-   TIMEPADS SEARCH MODAL POPUP — EXACT IMAGE 2 REPLICATION
+   TIMEPADS SEARCH MODAL POPUP â€” EXACT IMAGE 2 REPLICATION
 
 
 
@@ -15213,7 +15213,7 @@ product-complimentary button:hover,
 
 
 
-/* ── Product Description Card (TIMEPADS Brand Colors - NO GREEN) ── */
+/* â”€â”€ Product Description Card (TIMEPADS Brand Colors - NO GREEN) â”€â”€ */
 
 
 
@@ -15889,7 +15889,7 @@ details:not([open]) .tp-description-card__chevron {
 
 
 
-/* ── Delivery Strip Banner (Two-Tier Mobile-Friendly & Zero Overflow) ── */
+/* â”€â”€ Delivery Strip Banner (Two-Tier Mobile-Friendly & Zero Overflow) â”€â”€ */
 
 
 
@@ -17145,7 +17145,7 @@ details[open] .tp-acc-chevron { transform: rotate(180deg) !important; }
 
 
 
-/* ── Desktop Enhancements (Bigger & Proportional for Desktop screens) ── */
+/* â”€â”€ Desktop Enhancements (Bigger & Proportional for Desktop screens) â”€â”€ */
 
 
 
@@ -17521,7 +17521,7 @@ details[open] .tp-acc-chevron { transform: rotate(180deg) !important; }
 
 
 
-/* ── Variant Pills & Add To Cart Button - Brand Color (#B7A487) ── */
+/* â”€â”€ Variant Pills & Add To Cart Button - Brand Color (#B7A487) â”€â”€ */
 
 
 
@@ -17753,7 +17753,7 @@ button.btn--add-to-cart:hover,
 
 
 
-/* ── PDP Main Image Carousel Pre-Init Stabilization & CLS Fix ── */
+/* â”€â”€ PDP Main Image Carousel Pre-Init Stabilization & CLS Fix â”€â”€ */
 
 
 

@@ -490,7 +490,7 @@
     </div>
 
     <!-- ── 2. Real Stories, Real Confidence ── -->
-    <div class="tp-stories" data-tp-stories>
+    {% comment %} <div class="tp-stories" data-tp-stories>
       {%- if stories_heading != blank -%}
         {%- assign stories_words = stories_heading | split: ' ' -%}
         <h2 class="tp-stories__heading">
@@ -687,7 +687,7 @@
           </button>
         </div>
       </div>
-    </div>
+    </div> {% endcomment %}
   </div>
 </section>
 

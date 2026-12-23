@@ -1,4 +1,4 @@
-{%- comment -%}
+﻿{%- comment -%}
 
   TIMEPADS - Performance Product Card Component
 
@@ -218,7 +218,7 @@
 
           unless pcp_benefits contains 'Overnight'
 
-            assign pcp_benefits = pcp_benefits | append: '🌙 Overnight Protection|'
+            assign pcp_benefits = pcp_benefits | append: 'ðŸŒ™ Overnight Protection|'
 
           endunless
 
@@ -226,7 +226,7 @@
 
           unless pcp_benefits contains 'Rash Free'
 
-            assign pcp_benefits = pcp_benefits | append: '🛡 Rash Free Comfort|'
+            assign pcp_benefits = pcp_benefits | append: 'ðŸ›¡ Rash Free Comfort|'
 
           endunless
 
@@ -234,7 +234,7 @@
 
           unless pcp_benefits contains 'Cotton'
 
-            assign pcp_benefits = pcp_benefits | append: '🌿 Cotton Top Sheet|'
+            assign pcp_benefits = pcp_benefits | append: 'ðŸŒ¿ Cotton Top Sheet|'
 
           endunless
 
@@ -252,17 +252,17 @@
 
         if p_title_dc contains 'cream' or p_type_dc contains 'cream' or p_title_dc contains 'cramp'
 
-          assign pcp_benefits = '🌿 100% Natural & Safe|⚡ Fast Pain Relief|'
+          assign pcp_benefits = 'ðŸŒ¿ 100% Natural & Safe|âš¡ Fast Pain Relief|'
 
         elsif p_title_dc contains 'cup' or p_type_dc contains 'cup'
 
-          assign pcp_benefits = '🛡️ Medical Grade Silicone|🌍 Eco-Friendly|'
+          assign pcp_benefits = 'ðŸ›¡ï¸ Medical Grade Silicone|ðŸŒ Eco-Friendly|'
 
           assign hide_subtitle = true
 
         elsif product.metafields.theme.cutline.value != blank
 
-          assign pcp_benefits = product.metafields.theme.cutline.value | prepend: '✨ ' | append: '|'
+          assign pcp_benefits = product.metafields.theme.cutline.value | prepend: 'âœ¨ ' | append: '|'
 
           assign hide_subtitle = true
 
@@ -471,15 +471,15 @@
 
             {%- if i <= full_stars -%}
 
-              <span class="tp-star tp-star--full">★</span>
+              <span class="tp-star tp-star--full">â˜…</span>
 
             {%- elsif has_half and i == half_target -%}
 
-              <span class="tp-star tp-star--half">★</span>
+              <span class="tp-star tp-star--half">â˜…</span>
 
             {%- else -%}
 
-              <span class="tp-star tp-star--empty">☆</span>
+              <span class="tp-star tp-star--empty">â˜†</span>
 
             {%- endif -%}
 
@@ -495,7 +495,7 @@
 
 
 
-    <!-- ── PROMOTIONAL BANNER IMAGE ── -->
+    <!-- â”€â”€ PROMOTIONAL BANNER IMAGE â”€â”€ -->
 
     {% comment %} <div class="tp-crunchies-banner" style="margin: 10px 0 12px; width: 100%;">
 
@@ -679,15 +679,15 @@
 
       <div class="tp-perf-card__price-main" style="display:flex; align-items:center; gap:6px; flex-wrap:nowrap;">
 
-        <span class="tp-perf-card__price-current" data-tp-current>₹{{ price_row_current | money_without_trailing_zeros | remove: '₹' | remove: 'Rs.' | strip }}</span>
+        <span class="tp-perf-card__price-current" data-tp-current>â‚¹{{ price_row_current | money_without_trailing_zeros | remove: 'â‚¹' | remove: 'Rs.' | strip }}</span>
 
         {%- if price_row_has_compare -%}
 
-          <span class="tp-perf-card__price-compare" data-tp-compare>₹{{ price_row_compare | money_without_trailing_zeros | remove: '₹' | remove: 'Rs.' | strip }}</span>
+          <span class="tp-perf-card__price-compare" data-tp-compare>â‚¹{{ price_row_compare | money_without_trailing_zeros | remove: 'â‚¹' | remove: 'Rs.' | strip }}</span>
 
           {%- assign save_amt = price_row_compare | minus: price_row_current -%}
 
-          <span class="tp-perf-card__save" data-tp-save>Save ₹{{ save_amt | money_without_trailing_zeros | remove: '₹' | remove: 'Rs.' | strip }}</span>
+          <span class="tp-perf-card__save" data-tp-save>Save â‚¹{{ save_amt | money_without_trailing_zeros | remove: 'â‚¹' | remove: 'Rs.' | strip }}</span>
 
         {%- else -%}
 
@@ -703,7 +703,7 @@
 
       {%- if price_row_unit -%}
 
-        <span class="tp-perf-card__unit-price" data-tp-unit style="font-size:11px; color:#8a8a8a;">₹{{ price_row_unit | money_without_trailing_zeros | remove: '₹' | strip }}/{{ current_variant.unit_price_measurement.reference_unit }}</span>
+        <span class="tp-perf-card__unit-price" data-tp-unit style="font-size:11px; color:#8a8a8a;">â‚¹{{ price_row_unit | money_without_trailing_zeros | remove: 'â‚¹' | strip }}/{{ current_variant.unit_price_measurement.reference_unit }}</span>
 
       {%- else -%}
 
@@ -721,7 +721,7 @@
 
         <div class="tp-perf-card__qty" data-pcp-qty>
 
-          <button type="button" class="tp-qty-btn" data-qty-minus aria-label="Decrease">−</button>
+          <button type="button" class="tp-qty-btn" data-qty-minus aria-label="Decrease">âˆ’</button>
 
           <span class="tp-qty-num" data-qty-display>1</span>
 
@@ -735,7 +735,7 @@
 
             <span class="current-price">
 
-              ₹{{ current_variant.price | divided_by: 100 }}
+              â‚¹{{ current_variant.price | divided_by: 100 }}
 
             </span>
 
@@ -743,7 +743,7 @@
 
               <span class="compare-at-price">
 
-                ₹{{ current_variant.compare_at_price | divided_by: 100 }}
+                â‚¹{{ current_variant.compare_at_price | divided_by: 100 }}
 
               </span>
 
