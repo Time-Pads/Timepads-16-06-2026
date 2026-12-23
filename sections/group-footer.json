@@ -22,7 +22,9 @@
     },
     "footer": {
       "type": "footer",
-      "settings": {}
+      "settings": {
+        "footer_image": "shopify://shop_images/image_19.png"
+      }
     }
   },
   "order": [
