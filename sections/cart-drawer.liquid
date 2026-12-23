@@ -133,6 +133,11 @@
                 </p>
               </div>
               <p class="tp-comfort-subtitle">Add period care essentials and save more.</p>
+              {%- if settings.enable_christmas_cart_accent -%}
+                <div class="tp-comfort-xmas-row">
+                  {%- render 'christmas-badge', soft: true, extra_style: 'margin-top:6px;white-space:nowrap;font-size:10.5px;padding:2px 9px;' -%}
+                </div>
+              {%- endif -%}
             </div>
 
             <button class="drawer__button drawer__close tp-comfort-close"

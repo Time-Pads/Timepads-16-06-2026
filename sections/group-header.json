@@ -37,7 +37,7 @@
       ],
       "settings": {
         "header_style": "menu_center",
-        "logo": "shopify://shop_images/logo.webp",
+        "logo": "shopify://shop_images/image_19.png",
         "logo_max_limit": 120,
         "logo_padding": 15,
         "logo_text_size": 5,
@@ -58,7 +58,8 @@
         "transparent_page": false,
         "transparent_text_color": "#000000",
         "show_collection_images": true,
-        "collection_wh_ratio": 2.5
+        "collection_wh_ratio": 2.5,
+        "drawer_collection": ""
       }
     }
   },

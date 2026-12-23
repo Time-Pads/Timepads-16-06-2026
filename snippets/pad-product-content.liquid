@@ -1,11 +1,11 @@
 {%- unless part == 'guide' -%}
   {%- capture intro -%}
     {%- if pad_info[1] != blank and pad_info[2] != blank -%}
-      TIMEPADS {{ pad_info[0] | escape }} sanitary pads are designed for {{ pad_info[2] | downcase | escape }} days.
+      TIME {{ pad_info[0] | escape }} sanitary pads are designed for {{ pad_info[2] | downcase | escape }} days.
     {%- elsif pad_info[1] != blank -%}
-      These TIMEPADS sanitary pads measure {{ pad_info[1] | escape }} in length.
+      These TIME sanitary pads measure {{ pad_info[1] | escape }} in length.
     {%- else -%}
-      See the flow guide to choose the TIMEPADS sanitary pad length that suits your needs.
+      See the flow guide to choose the TIME sanitary pad length that suits your needs.
     {%- endif -%}
   {%- endcapture -%}
 {%- endunless -%}

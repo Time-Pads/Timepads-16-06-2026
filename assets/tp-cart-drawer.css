@@ -60,12 +60,15 @@
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
   height: auto !important;
 }
 
 .tp-comfort-title-row {
   display: flex !important;
   align-items: center !important;
+  width: 100% !important;
 }
 
 #drawer-cart .cart__drawer__title.tp-comfort-title,
@@ -76,9 +79,10 @@
   line-height: 1.2 !important;
   font-weight: 800 !important;
   color: var(--tp-espresso) !important;
-  display: flex !important;
+  display: inline-flex !important;
   align-items: center !important;
   gap: 8px !important;
+  white-space: nowrap !important;
 }
 
 .tp-cart-count-bubble {
@@ -108,6 +112,7 @@
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
+  flex-shrink: 0 !important;
   width: 32px !important;
   height: 32px !important;
   padding: 0 !important;

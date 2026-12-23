@@ -1,0 +1,381 @@
+{%- if settings.enable_christmas_theme -%}
+  {%- unless request.page_type == 'captcha' -%}
+  <style id="tp-xmas-styles">
+    /* TIMEPADS Christmas Festive Layer — Deferred, GPU-lightweight, single-canvas rAF */
+    .tp-xmas-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #274c3b 0%, #1d3a2c 100%);
+      color: #fdf8ef;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      line-height: 1.3;
+      vertical-align: middle;
+    }
+
+    .tp-xmas-badge--soft {
+      background: rgba(39, 76, 59, 0.08);
+      color: #234736;
+      border-color: rgba(183, 164, 135, 0.55);
+    }
+
+    .tp-xmas-badge__icon {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      object-fit: contain;
+      display: inline-block;
+    }
+
+    .tp-xmas-hero-graphic {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      pointer-events: none;
+      max-width: 110px;
+      height: auto;
+    }
+
+    .tp-xmas-hero-graphic img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .tp-xmas-hero-graphic--mobile { display: none; }
+    .tp-xmas-hero-graphic--desktop { display: block; }
+
+    .tp-xmas-announcement {
+      background: linear-gradient(90deg, #1f3f30 0%, #2c5542 50%, #1f3f30 100%) !important;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    @keyframes tpXmasFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes tpEdisonWind {
+      0%, 100% { transform: translate3d(-3px, 0, 0); }
+      50% { transform: translate3d(3px, 0, 0); }
+    }
+
+    .tp-xmas-lights {
+      position: fixed;
+      top: 0;
+      left: -8px;
+      width: calc(100% + 16px);
+      height: 48px;
+      pointer-events: none;
+      z-index: 9998;
+      contain: layout style paint;
+      background-repeat: repeat-x;
+      background-position: top left;
+      background-size: 201px 48px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='86' viewBox='0 0 360 86' preserveAspectRatio='none'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23fff6cc' stop-opacity='0.9'/%3E%3Cstop offset='45%25' stop-color='%23ffb84d' stop-opacity='0.42'/%3E%3Cstop offset='100%25' stop-color='%23e88a25' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='b1' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23fffbe6'/%3E%3Cstop offset='55%25' stop-color='%23ffd275' stop-opacity='0.92'/%3E%3Cstop offset='100%25' stop-color='%23c87b28' stop-opacity='0.78'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M0,4 Q90,22 180,4 Q270,22 360,4' fill='none' stroke='%231b1918' stroke-width='2.2'/%3E%3Cg%3E%3Cline x1='45' y1='11' x2='45' y2='24' stroke='%231b1918' stroke-width='1.5'/%3E%3Ccircle cx='45' cy='45' r='26' fill='url(%23g1)'/%3E%3Crect x='41.5' y='23' width='7' height='8' rx='1.2' fill='%23262220'/%3E%3Ccircle cx='45' cy='43' r='11' fill='url(%23b1)' stroke='%23b57d38' stroke-width='0.6'/%3E%3C/g%3E%3Cg%3E%3Cline x1='115' y1='12' x2='115' y2='20' stroke='%231b1918' stroke-width='1.5'/%3E%3Ccircle cx='115' cy='40' r='24' fill='url(%23g1)'/%3E%3Crect x='111.5' y='19' width='7' height='8' rx='1.2' fill='%23262220'/%3E%3Ccircle cx='115' cy='38.5' r='10.5' fill='url(%23b1)' stroke='%23b57d38' stroke-width='0.6'/%3E%3C/g%3E%3Cg%3E%3Cline x1='180' y1='4' x2='180' y2='18' stroke='%231b1918' stroke-width='1.5'/%3E%3Ccircle cx='180' cy='39' r='25' fill='url(%23g1)'/%3E%3Crect x='176.5' y='17' width='7' height='8' rx='1.2' fill='%23262220'/%3E%3Ccircle cx='180' cy='37' r='11' fill='url(%23b1)' stroke='%23b57d38' stroke-width='0.6'/%3E%3C/g%3E%3Cg%3E%3Cline x1='248' y1='12' x2='248' y2='26' stroke='%231b1918' stroke-width='1.5'/%3E%3Ccircle cx='248' cy='47' r='26' fill='url(%23g1)'/%3E%3Crect x='244.5' y='25' width='7' height='8' rx='1.2' fill='%23262220'/%3E%3Ccircle cx='248' cy='45' r='11' fill='url(%23b1)' stroke='%23b57d38' stroke-width='0.6'/%3E%3C/g%3E%3Cg%3E%3Cline x1='315' y1='11' x2='315' y2='21' stroke='%231b1918' stroke-width='1.5'/%3E%3Ccircle cx='315' cy='42' r='24' fill='url(%23g1)'/%3E%3Crect x='311.5' y='20' width='7' height='8' rx='1.2' fill='%23262220'/%3E%3Ccircle cx='315' cy='39.5' r='10.5' fill='url(%23b1)' stroke='%23b57d38' stroke-width='0.6'/%3E%3C/g%3E%3C/svg%3E");
+      animation: tpXmasFadeIn 0.4s ease-out, tpEdisonWind 4.8s ease-in-out infinite;
+    }
+
+    .tp-xmas-lights-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 54px;
+      pointer-events: none;
+      z-index: 9997;
+      contain: strict;
+      background: linear-gradient(180deg, rgba(255, 198, 105, 0.14) 0%, rgba(255, 180, 75, 0) 100%);
+    }
+
+    .tp-xmas-snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9996;
+      contain: strict;
+      animation: tpXmasFadeIn 0.6s ease-out;
+    }
+
+    .tp-xmas-corner {
+      position: fixed;
+      top: 0;
+      pointer-events: none;
+      z-index: 9999;
+      line-height: 0;
+      contain: layout style;
+      animation: tpXmasFadeIn 0.4s ease-out;
+    }
+
+    .tp-xmas-corner--left { left: 0; }
+    .tp-xmas-corner--right { right: 0; }
+
+    .tp-xmas-corner__tree { display: block; width: 135px; height: auto; }
+    .tp-xmas-corner__merry { position: absolute; top: 6px; left: 5px; width: 118px; height: auto; display: block; }
+    .tp-xmas-corner__ornaments { position: absolute; top: 8px; right: 8px; width: 72px; height: auto; display: block; }
+
+    @media (max-width: 1023px) {
+      .tp-xmas-corner__tree { width: 105px; }
+      .tp-xmas-corner__merry { width: 92px; top: 4px; left: 4px; }
+      .tp-xmas-corner__ornaments { width: 54px; top: 6px; right: 6px; }
+    }
+
+    @media (max-width: 767px) {
+      .tp-xmas-lights {
+        height: 38px;
+        background-size: 159px 38px;
+        animation: tpXmasFadeIn 0.4s ease-out;
+      }
+      .tp-xmas-lights-glow { height: 46px; }
+      .tp-xmas-hero-graphic { top: 8px; right: 8px; max-width: 68px; }
+      .tp-xmas-hero-graphic--desktop { display: none; }
+      .tp-xmas-hero-graphic--mobile { display: block; }
+      .tp-xmas-corner__tree { width: 64px; }
+      .tp-xmas-corner__merry { width: 56px; top: 2px; left: 2px; }
+      .tp-xmas-corner__ornaments { width: 30px; top: 2px; right: 2px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tp-xmas-lights,
+      .tp-xmas-corner { animation: none !important; }
+      .tp-xmas-snow-canvas { display: none !important; }
+    }
+  </style>
+
+  <script>
+    (function () {
+      if (window.__tpXmasInit) return;
+      window.__tpXmasInit = true;
+
+      var cfg = {
+        lights: {{ settings.enable_edison_lights | default: true | json }},
+        corners: {{ settings.enable_christmas_corners | default: true | json }},
+        snow: {{ settings.enable_christmas_sparks | default: true | json }}
+      };
+
+      var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+      function createImg(src, cls, w, h) {
+        var img = document.createElement('img');
+        img.src = src;
+        img.alt = '';
+        img.width = w;
+        img.height = h;
+        img.className = cls;
+        img.decoding = 'async';
+        img.setAttribute('fetchpriority', 'low');
+        return img;
+      }
+
+      function mountDecorations() {
+        var frag = document.createDocumentFragment();
+
+        /* Top Edison bistro lights — uncomment to re-enable
+        if (cfg.lights && !document.querySelector('.tp-xmas-lights')) {
+          var glow = document.createElement('div');
+          glow.className = 'tp-xmas-lights-glow';
+          glow.setAttribute('aria-hidden', 'true');
+          frag.appendChild(glow);
+
+          var lights = document.createElement('div');
+          lights.className = 'tp-xmas-lights';
+          lights.setAttribute('aria-hidden', 'true');
+          frag.appendChild(lights);
+        }
+        */
+
+        if (cfg.corners && !document.querySelector('.tp-xmas-corner')) {
+          var left = document.createElement('div');
+          left.className = 'tp-xmas-corner tp-xmas-corner--left';
+          left.setAttribute('aria-hidden', 'true');
+          left.appendChild(createImg('https://cdn.shopify.com/s/files/1/0845/7886/1371/files/christmas-decorations-top-left.webp?v=1796966396&width=270', 'tp-xmas-corner__tree', 135, 135));
+          left.appendChild(createImg('https://cdn.shopify.com/s/files/1/0845/7886/1371/files/merry-christmas-top-left.png?v=1796966395&width=240&format=webp', 'tp-xmas-corner__merry', 118, 74));
+          frag.appendChild(left);
+
+          var right = document.createElement('div');
+          right.className = 'tp-xmas-corner tp-xmas-corner--right';
+          right.setAttribute('aria-hidden', 'true');
+          right.appendChild(createImg('https://cdn.shopify.com/s/files/1/0845/7886/1371/files/christmas-decorations-top-right.webp?v=1796966395&width=270', 'tp-xmas-corner__tree', 135, 135));
+          right.appendChild(createImg('https://cdn.shopify.com/s/files/1/0845/7886/1371/files/Christmas_Ornaments.webp?v=1796966395&width=150', 'tp-xmas-corner__ornaments', 72, 90));
+          frag.appendChild(right);
+        }
+
+        if (frag.childNodes.length) {
+          document.body.appendChild(frag);
+        }
+      }
+
+      function mountSnow() {
+        if (!cfg.snow) return;
+        if (motionQuery && motionQuery.matches) return;
+        if (document.querySelector('.tp-xmas-snow-canvas')) return;
+
+        var canvas = document.createElement('canvas');
+        canvas.className = 'tp-xmas-snow-canvas';
+        canvas.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(canvas);
+
+        var ctx = canvas.getContext('2d', { alpha: true });
+        if (!ctx) return;
+
+        // Pre-render a single 16x16 soft snowflake sprite to avoid per-frame gradient work
+        var sprite = document.createElement('canvas');
+        sprite.width = 16;
+        sprite.height = 16;
+        var sctx = sprite.getContext('2d');
+        var grad = sctx.createRadialGradient(8, 8, 1, 8, 8, 8);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+        grad.addColorStop(0.45, 'rgba(218, 232, 248, 0.72)');
+        grad.addColorStop(1, 'rgba(208, 224, 242, 0)');
+        sctx.fillStyle = grad;
+        sctx.fillRect(0, 0, 16, 16);
+
+        var w = 0;
+        var h = 0;
+        var isMobile = false;
+        var flakes = [];
+        var rafId = 0;
+        var lastTime = 0;
+        var resizeTimer = 0;
+
+        function createFlake(randomY) {
+          var depth = Math.random();
+          return {
+            x: Math.random() * w,
+            y: randomY ? Math.random() * h : -14,
+            size: 5 + depth * (isMobile ? 7.5 : 10),
+            vy: 26 + depth * 44,
+            vx: (Math.random() - 0.5) * 16,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.62 + depth * 0.36
+          };
+        }
+
+        function configure() {
+          var newW = window.innerWidth || document.documentElement.clientWidth;
+          var newH = window.innerHeight || document.documentElement.clientHeight;
+          if (newW === w && newH === h) return;
+
+          w = newW;
+          h = newH;
+          isMobile = w < 768;
+          var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          var targetCount = isMobile ? 42 : 85;
+          if (flakes.length > targetCount) {
+            flakes.length = targetCount;
+          } else {
+            while (flakes.length < targetCount) {
+              flakes.push(createFlake(true));
+            }
+          }
+        }
+
+        function tick(now) {
+          if (document.hidden || (motionQuery && motionQuery.matches)) {
+            rafId = 0;
+            return;
+          }
+
+          var minInterval = isMobile ? 33 : 22; // ~30fps mobile, ~45fps desktop
+          if (lastTime && now - lastTime < minInterval) {
+            rafId = requestAnimationFrame(tick);
+            return;
+          }
+
+          var dt = lastTime ? Math.min((now - lastTime) / 1000, 0.1) : 0.016;
+          lastTime = now;
+
+          ctx.clearRect(0, 0, w, h);
+
+          for (var i = 0; i < flakes.length; i++) {
+            var f = flakes[i];
+            f.phase += dt * 1.1;
+            f.x += (f.vx + Math.sin(f.phase) * 8) * dt;
+            f.y += f.vy * dt;
+
+            if (f.y > h + 12) {
+              f.y = -12;
+              f.x = Math.random() * w;
+            } else if (f.x < -12) {
+              f.x = w + 12;
+            } else if (f.x > w + 12) {
+              f.x = -12;
+            }
+
+            ctx.globalAlpha = f.alpha;
+            ctx.drawImage(sprite, f.x, f.y, f.size, f.size);
+          }
+
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function start() {
+          if (rafId || document.hidden || (motionQuery && motionQuery.matches)) return;
+          lastTime = 0;
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function stop() {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }
+
+        configure();
+        start();
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) {
+            stop();
+          } else {
+            start();
+          }
+        }, { passive: true });
+
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(configure, 250);
+        }, { passive: true });
+
+        if (motionQuery && typeof motionQuery.addEventListener === 'function') {
+          motionQuery.addEventListener('change', function (e) {
+            if (e.matches) {
+              stop();
+              ctx.clearRect(0, 0, w, h);
+            } else {
+              start();
+            }
+          });
+        }
+      }
+
+      function initChristmas() {
+        requestAnimationFrame(function () {
+          mountSnow();
+          mountDecorations();
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initChristmas, { once: true });
+      } else {
+        initChristmas();
+      }
+    })();
+  </script>
+  {%- endunless -%}
+{%- endif -%}

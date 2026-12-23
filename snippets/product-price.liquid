@@ -233,4 +233,138 @@
       {% endif %}
     </div>
   </div>
+
+  {%- liquid
+    assign tp_free_ship_ids = '10170209993019,10257025139003,15601559961915,15601513070907,15601504485691,15601485709627' | split: ','
+    assign tp_product_id_str = product.id | append: ''
+    assign tp_is_free_shipping_product = false
+    if tp_free_ship_ids contains tp_product_id_str
+      assign tp_is_free_shipping_product = true
+    endif
+  -%}
+  {%- if tp_is_free_shipping_product -%}
+    <style>
+      @keyframes tpFreeShipFadeIn {
+        from { opacity: 0; transform: translate3d(0, 4px, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+      @keyframes tpFreeShipTruckDrive {
+        0% { left: 2px; opacity: 0.8; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { left: calc(100% - 18px); opacity: 0.8; }
+      }
+      .tp-pdp-free-shipping {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        width: fit-content;
+        max-width: 100%;
+        margin-top: 8px;
+        padding: 6px 12px;
+        background: linear-gradient(135deg, #FAF5EE 0%, #F4EADF 100%);
+        border: 1px solid #E8D9C5;
+        border-radius: 8px;
+        box-shadow: 0 1px 4px rgba(45, 35, 25, 0.05);
+        font-family: var(--font-body);
+        line-height: 1.2;
+        animation: tpFreeShipFadeIn 0.35s ease-out both;
+      }
+      .tp-pdp-free-shipping__title {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 7px;
+        border-radius: 4px;
+        background: #274C3B;
+        color: #FFFFFF;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .tp-pdp-free-shipping__track {
+        position: relative;
+        flex: 0 0 clamp(150px, 24vw, 260px);
+        width: clamp(150px, 24vw, 260px);
+        height: 16px;
+        overflow: hidden;
+      }
+      .tp-pdp-free-shipping__road {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 2px;
+        border-bottom: 1.5px dotted rgba(112, 88, 68, 0.55);
+      }
+      .tp-pdp-free-shipping__icon {
+        position: absolute;
+        bottom: 2px;
+        left: 2px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #B47B2B;
+        will-change: left;
+        animation: tpFreeShipTruckDrive 2.8s ease-in-out infinite;
+      }
+      .tp-pdp-free-shipping__icon svg {
+        width: 16px;
+        height: 16px;
+        display: block;
+      }
+      .tp-pdp-free-shipping__subtitle {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--tp-espresso, #2D2319);
+        white-space: nowrap;
+      }
+      @media (max-width: 767px) {
+        .tp-pdp-free-shipping {
+          width: 100%;
+          padding: 5px 8px;
+          gap: 6px;
+          margin-top: 6px;
+        }
+        .tp-pdp-free-shipping__title {
+          font-size: 9px;
+          padding: 2px 5px;
+        }
+        .tp-pdp-free-shipping__track {
+          flex: 1 1 28vw;
+          width: auto;
+          min-width: 68px;
+          height: 14px;
+        }
+        .tp-pdp-free-shipping__icon svg {
+          width: 14px;
+          height: 14px;
+        }
+        .tp-pdp-free-shipping__subtitle {
+          font-size: 9.5px;
+          white-space: nowrap;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tp-pdp-free-shipping {
+          animation: none !important;
+        }
+        .tp-pdp-free-shipping__icon {
+          animation: none !important;
+          left: calc(50% - 9px);
+        }
+      }
+    </style>
+    <div class="tp-pdp-free-shipping" role="note" aria-label="Free shipping available on this product">
+      <span class="tp-pdp-free-shipping__title">FREE SHIPPING</span>
+      <span class="tp-pdp-free-shipping__track" aria-hidden="true">
+        <span class="tp-pdp-free-shipping__road"></span>
+        <span class="tp-pdp-free-shipping__icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+        </span>
+      </span>
+      <span class="tp-pdp-free-shipping__subtitle">Enjoy free shipping on this product</span>
+    </div>
+  {%- endif -%}
 </div>

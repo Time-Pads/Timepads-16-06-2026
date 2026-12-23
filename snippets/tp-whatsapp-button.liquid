@@ -9,7 +9,7 @@ Hi TIMEPADS! I have a question regarding your products. Could you please help?
 {%- endcapture -%}
 
 <aside class="tp-whatsapp-sticky" id="tp-whatsapp-sticky" aria-label="Customer Support">
-  <div class="tp-whatsapp-tooltip" id="tp-wa-tooltip" role="status">
+  {% comment %} <div class="tp-whatsapp-tooltip" id="tp-wa-tooltip" role="status">
     <span class="tp-wa-status-dot"></span>
     <a href="https://wa.me/{{ wa_phone }}?text={{ wa_text | strip | url_encode }}"
        class="tp-wa-tooltip-text"
@@ -18,7 +18,7 @@ Hi TIMEPADS! I have a question regarding your products. Could you please help?
       Need Help? <strong>Chat with us</strong> 👋
     </a>
     <button type="button" class="tp-wa-tooltip-close" id="tp-wa-close" aria-label="Dismiss chat prompt">&times;</button>
-  </div>
+  </div> {% endcomment %}
 
   <a href="https://wa.me/{{ wa_phone }}?text={{ wa_text | strip | url_encode }}"
      class="tp-whatsapp-btn"

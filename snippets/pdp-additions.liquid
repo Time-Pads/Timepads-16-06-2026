@@ -198,10 +198,10 @@
         {%- else -%}
         {%- liquid
           assign brand_val = product.vendor
-          if cat_pads or brand_val == 'Bioweal Products' or brand_val == 'Bioweal Products Private Limited' or brand_val == 'Bioweal'
-            assign brand_val = 'TIMEPADS'
+          if cat_pads or brand_val == 'Bioweal Products' or brand_val == 'Bioweal Products Private Limited' or brand_val == 'Bioweal' or brand_val == 'TIMEPADS' or brand_val == 'Timepads'
+            assign brand_val = 'TIME'
           elsif brand_val == blank
-            assign brand_val = 'TIMEPADS'
+            assign brand_val = 'TIME'
           endif
         -%}
         {%- if brand_val != blank -%}
@@ -411,7 +411,7 @@
       endif
     elsif is_sanitary_pad
       assign q1 = 'What is this product?'
-      assign a1 = 'TIMEPADS sanitary pads. Check Product Specifications for the size and pack details.'
+      assign a1 = 'TIME sanitary pads. Check Product Specifications for the size and pack details.'
       assign q2 = 'Who is it suitable for?'
       assign a2 = 'Check the flow guide for the length that suits your flow and coverage preferences.'
       if pad_info[2] != blank

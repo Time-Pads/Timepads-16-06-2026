@@ -324,6 +324,10 @@
     options = options || {};
     var refresh = ++latestRefresh;
 
+    if (options.open !== false) {
+      openDrawer();
+    }
+
     var cartPromise;
     if (options.cart) {
       cartPromise = Promise.resolve(options.cart);
@@ -336,7 +340,6 @@
         if (refresh !== latestRefresh) return cart;
 
         return syncCart(cart).then(function () {
-          if (refresh === latestRefresh && options.open !== false) openDrawer();
           clearAllButtonLoaders();
           return cart;
         });

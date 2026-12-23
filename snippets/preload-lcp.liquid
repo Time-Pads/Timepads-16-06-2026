@@ -32,4 +32,29 @@
     {%- endif -%}
   {%- endif -%}
 
+{%- elsif request.page_type == 'product' -%}
+  {%- assign pdp_lcp = product.selected_or_first_available_variant.featured_media.preview_image | default: product.featured_media.preview_image | default: product.media[0].preview_image | default: product.featured_image -%}
+  {%- if pdp_lcp != blank -%}
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+      media="(max-width: 767px)"
+      href="{{ pdp_lcp | image_url: width: 400, format: 'webp', quality: 80 }}"
+      imagesrcset="{{ pdp_lcp | image_url: width: 300, format: 'webp', quality: 80 }} 300w, {{ pdp_lcp | image_url: width: 400, format: 'webp', quality: 80 }} 400w, {{ pdp_lcp | image_url: width: 640, format: 'webp', quality: 80 }} 640w"
+      imagesizes="100vw"
+    >
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      fetchpriority="high"
+      media="(min-width: 768px)"
+      href="{{ pdp_lcp | image_url: width: 800, format: 'webp', quality: 80 }}"
+      imagesrcset="{{ pdp_lcp | image_url: width: 400, format: 'webp', quality: 80 }} 400w, {{ pdp_lcp | image_url: width: 640, format: 'webp', quality: 80 }} 640w, {{ pdp_lcp | image_url: width: 800, format: 'webp', quality: 80 }} 800w"
+      imagesizes="50vw"
+    >
+  {%- endif -%}
+
 {%- endif -%}

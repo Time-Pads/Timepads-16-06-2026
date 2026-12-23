@@ -1,0 +1,19 @@
+{%- if settings.enable_christmas_theme and settings.christmas_offer_text != blank -%}
+  <span class="tp-xmas-badge{% if soft %} tp-xmas-badge--soft{% endif %}"{% if extra_style %} style="{{ extra_style }}"{% endif %}>
+    {%- if settings.christmas_badge_icon != blank -%}
+      <img
+        src="{{ settings.christmas_badge_icon | image_url: width: 32, format: 'webp' }}"
+        alt=""
+        width="13"
+        height="13"
+        class="tp-xmas-badge__icon"
+        loading="lazy"
+        decoding="async"
+        aria-hidden="true"
+      >
+    {%- else -%}
+      <svg class="tp-xmas-badge__icon" viewBox="0 0 24 24" fill="{% if soft %}#b93848{% else %}#d4af37{% endif %}" aria-hidden="true"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+    {%- endif -%}
+    <span>{{ settings.christmas_offer_text | escape }}</span>
+  </span>
+{%- endif -%}

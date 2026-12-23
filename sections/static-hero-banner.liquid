@@ -121,6 +121,34 @@
     {%- if link_url != blank -%}
       </a>
     {%- endif -%}
+
+    {%- if settings.enable_christmas_theme -%}
+      {%- if settings.christmas_graphic_desktop != blank -%}
+        <div class="tp-xmas-hero-graphic tp-xmas-hero-graphic--desktop" aria-hidden="true">
+          <img
+            src="{{ settings.christmas_graphic_desktop | image_url: width: 220, format: 'webp' }}"
+            alt=""
+            width="110"
+            height="110"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+      {%- endif -%}
+      {%- assign xmas_mobile_gfx = settings.christmas_graphic_mobile | default: settings.christmas_graphic_desktop -%}
+      {%- if xmas_mobile_gfx != blank -%}
+        <div class="tp-xmas-hero-graphic tp-xmas-hero-graphic--mobile" aria-hidden="true">
+          <img
+            src="{{ xmas_mobile_gfx | image_url: width: 140, format: 'webp' }}"
+            alt=""
+            width="68"
+            height="68"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+      {%- endif -%}
+    {%- endif -%}
   </div>
 </div>
 

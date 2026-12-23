@@ -13,12 +13,13 @@
 
   <aside
     id="shopify-section-announcement-bar-{{ section.id }}"
-    class="announcement-bar-{{ section.id }} announcement-bar-root"
+    class="announcement-bar-{{ section.id }} announcement-bar-root{% if settings.enable_christmas_theme %} tp-xmas-announcement{% endif %}"
     role="banner"
     aria-label="Announcement Bar"
   >
     <div class="announcement-bar__container">
       <div class="announcement-bar__content">
+        {%- render 'christmas-badge' -%}
         {%- if section.blocks.size > 0 -%}
           {%- for block in section.blocks -%}
             {%- assign message_text = block.settings.text | default: block.settings.message | default: section.settings.announcement_text -%}

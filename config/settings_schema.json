@@ -1419,5 +1419,66 @@
         "default": "#ffffff"
       }
     ]
+  },
+  {
+    "name": "Christmas Festive Theme",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_christmas_theme",
+        "label": "Enable Christmas Theme",
+        "info": "Master switch. Turn off to disable all Christmas decorations, sparkles, and graphics.",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_edison_lights",
+        "label": "Enable top Edison bistro lights",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_christmas_corners",
+        "label": "Enable top corner Christmas decorations",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_christmas_sparks",
+        "label": "Enable falling snow effect",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "christmas_offer_text",
+        "label": "Christmas offer label",
+        "default": "Christmas Special",
+        "info": "Short festive label shown alongside existing offer sections."
+      },
+      {
+        "type": "image_picker",
+        "id": "christmas_graphic_desktop",
+        "label": "Christmas decorative graphic (Desktop)",
+        "info": "Optional non-blocking corner accent on desktop hero/banner."
+      },
+      {
+        "type": "image_picker",
+        "id": "christmas_graphic_mobile",
+        "label": "Christmas decorative graphic (Mobile)",
+        "info": "Optional compact corner accent on mobile hero/banner."
+      },
+      {
+        "type": "image_picker",
+        "id": "christmas_badge_icon",
+        "label": "Christmas offer badge / icon",
+        "info": "Small icon (e.g. 48x48 PNG/WebP) used inside festive offer pills."
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_christmas_cart_accent",
+        "label": "Show subtle festive accent in Cart Drawer",
+        "default": true
+      }
+    ]
   }
 ]

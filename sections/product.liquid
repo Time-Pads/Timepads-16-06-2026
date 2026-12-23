@@ -22,11 +22,11 @@ assign rating_count = product.metafields.reviews.rating_count.value | default: p
 "name": {{ product.title | json }},
 "image": [
 {%- if product.images.size > 0 -%}
-{%- for img in product.images -%}
-{{ img | image_url: width: 1400 | prepend: "https:" | json }}{%- unless forloop.last -%},{%- endunless -%}
+{%- for img in product.images limit: 5 -%}
+{{ img | image_url: width: 800 | prepend: "https:" | json }}{%- unless forloop.last -%},{%- endunless -%}
 {%- endfor -%}
 {%- elsif product.featured_image -%}
-{{ product.featured_image | image_url: width: 1400 | prepend: "https:" | json }}
+{{ product.featured_image | image_url: width: 800 | prepend: "https:" | json }}
 {%- endif -%}
 ],
 "description": {{ product.description | strip_html | truncate: 500 | json }},
@@ -1504,7 +1504,10 @@ decoding="async"
 </div>
 </div>
 {%- when 'add-buttons' -%}
+{%- assign tp_free_ship_ids = '10170209993019,10257025139003,15601559961915,15601513070907,15601504485691,15601485709627' | split: ',' -%}
+{%- assign tp_product_id_str = product.id | append: '' -%}
 {%- if product.metafields.custom.shipping_free_are_not != blank -%}
+{%- unless tp_free_ship_ids contains tp_product_id_str -%}
 {%- assign ship_img = product.metafields.custom.shipping_free_are_not -%}
 <div class="free-shipping-text-product bbbbbbb">
 <img
@@ -1516,6 +1519,7 @@ loading="lazy"
 decoding="async"
 >
 </div>
+{%- endunless -%}
 {%- endif -%}
 {%- render 'product-buttons', product: product, uniq_id: product_form_id, block: block -%}
 {%- unless product.handle == 'period-pain-relief-cream' -%}
@@ -1704,7 +1708,7 @@ Taxes & <a href="{{ block.settings.shipping_text_url }}">Shipping</a> calculated
 {%- else -%}
 <h3 class="tp-description-card__heading">
 {%- if is_sanitary_pad and pad_info[1] != blank -%}
-TIMEPADS {{ pad_info[0] | escape }} Sanitary Pads
+TIME {{ pad_info[0] | escape }} Sanitary Pads
 {%- else -%}
 {{ product.title }}
 {%- endif -%}
@@ -1727,9 +1731,9 @@ Experience fast, gentle comfort with our herbal Period Cramp Relief Cream. Made 
 <!-- Product Image (In Between Content) -->
 <div class="tp-description-card__media" id="tp-desc-media">
 {%- if product.featured_image != blank -%}
-<img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" width="280" height="280" loading="lazy" decoding="async">
+<img src="{{ product.featured_image | image_url: width: 560, format: 'webp' }}" alt="{{ product.title | escape }}" width="280" height="280" loading="lazy" decoding="async">
 {%- else -%}
-<img src="https://cdn.shopify.com/s/files/1/0845/7886/1371/files/PainBalm.png" alt="{{ product.title | escape }}" width="280" height="280" loading="lazy" decoding="async">
+<img src="https://cdn.shopify.com/s/files/1/0845/7886/1371/files/PainBalm.png?width=560&format=webp" alt="{{ product.title | escape }}" width="280" height="280" loading="lazy" decoding="async">
 {%- endif -%}
 </div>
 {%- if full_description != blank -%}

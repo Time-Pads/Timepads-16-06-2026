@@ -18619,16 +18619,15 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
               if (this.isInsideQuickViewModal) {
                   this.closeQuickView();
               }
-              this.updateHeaderTotal().then((cart)=>{
-                  if (typeof window.tpRefreshCartDrawer === 'function') {
-                      window.tpRefreshCartDrawer({
-                          cart: cart,
-                          open: true
-                      });
-                  } else {
+              if (typeof window.tpRefreshCartDrawer === 'function') {
+                  window.tpRefreshCartDrawer({
+                      open: true
+                  });
+              } else {
+                  this.updateHeaderTotal().then(()=>{
                       this.reloadCart();
-                  }
-              });
+                  });
+              }
           },
           handleError (error) {
               if (error === null || error === void 0 ? void 0 : error.data) {

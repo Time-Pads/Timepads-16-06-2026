@@ -333,6 +333,7 @@ psaObs.observe(document.documentElement, { childList: true, subtree: true });
 {%- comment -%} 4. Critical Connection hints {%- endcomment -%}
 <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 <link rel="preconnect" href="https://timepads.in" crossorigin>
+<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
 <link rel="dns-prefetch" href="//cdn.shopify.com">
 <link rel="dns-prefetch" href="//timepads.in">
 <link rel="dns-prefetch" href="//pdp.gokwik.co">
@@ -428,7 +429,10 @@ crossorigin
 <link
 rel="stylesheet"
 href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Spectral:wght@400;600;700;800&display=swap"
+media="print"
+onload="this.media='all'"
 >
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Spectral:wght@400;600;700;800&display=swap"></noscript>
 {%- comment -%}
 14. LCP hero image preload â€” Redundant double-render call removed.
 Preloading is executed earlier at line 69.
@@ -2669,7 +2673,8 @@ border-radius: 4px !important;
 <!-- Render-blocking core theme & custom styles for zero FOUC on header, toolbar, grid -->
 <link rel="stylesheet" href="{{ 'theme.aio.min.css' | asset_url }}">
 <link rel="stylesheet" href="{{ 'custom.aio.min.css' | asset_url }}">
-<link rel="stylesheet" href="{{ 'tp-cart-drawer.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'tp-cart-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ 'tp-cart-drawer.css' | asset_url }}"></noscript>
 {% style %}
 /* Critical Above-The-Fold CSS */
 body { margin: 0; padding: 0; }
@@ -3321,7 +3326,9 @@ if (document.querySelector('dynamic-card')) {
 loadScript('{{ "varinat-function.js" | asset_url }}');
 }
 if (!saveData && !isSlow) {
+window.addEventListener('load', function () {
 loadScript('{{ "tiny-img-link-preloader.js" | asset_url }}');
+}, { once: true });
 }
 })();
 </script>
@@ -3899,5 +3906,6 @@ document.head.append(scriptTag);
 {%- endif -%}
 {%- comment -%} 21. GTM head snippet {%- endcomment -%}
 {%- render 'gtm-head' -%}
+{%- render 'christmas-sparks' -%}
 </body>
 </html>

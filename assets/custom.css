@@ -19697,3 +19697,140 @@ body:has(#drawer-cart.is-open) .tp-sticky-atc {
     font-size: 9.5px !important;
   }
 }
+
+/* Out of Stock / Sold Out Product Card & Variant Styling */
+body .tp-perf-card .tp-variant-card.tp-variant-card--sold-out,
+body [id^="tp-recommended-"] .tp-variant-card.tp-variant-card--sold-out {
+  background: #f6f5f2 !important;
+  border-color: #dcd8d0 !important;
+  position: relative !important;
+}
+body .tp-perf-card .tp-variant-card.tp-variant-card--sold-out .variant-name,
+body [id^="tp-recommended-"] .tp-variant-card.tp-variant-card--sold-out .variant-name {
+  opacity: 0.45 !important;
+}
+body .tp-perf-card .tp-variant-card.tp-variant-card--sold-out .tp-variant-sold-out-tag,
+body [id^="tp-recommended-"] .tp-variant-card.tp-variant-card--sold-out .tp-variant-sold-out-tag {
+  color: #991b1b !important;
+  background: #fef2f2 !important;
+  border: 1px solid #fecaca !important;
+  border-radius: 999px !important;
+  padding: 1px 6px !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  opacity: 1 !important;
+  white-space: nowrap !important;
+  z-index: 2 !important;
+}
+body .tp-perf-card .tp-perf-card__radio-input:checked + .tp-variant-card.tp-variant-card--sold-out,
+body .tp-perf-card .variant-radio-input:checked + .tp-variant-card.tp-variant-card--sold-out,
+body [id^="tp-recommended-"] .tp-perf-card__radio-input:checked + .tp-variant-card.tp-variant-card--sold-out,
+body [id^="tp-recommended-"] .variant-radio-input:checked + .tp-variant-card.tp-variant-card--sold-out {
+  border-color: #9ca3af !important;
+  background: #efede9 !important;
+  box-shadow: 0 0 0 1px rgba(107, 114, 128, 0.14) inset !important;
+}
+.tp-perf-card__badge--sold {
+  background: rgba(24, 24, 27, 0.88) !important;
+  color: #ffffff !important;
+  letter-spacing: 0.03em !important;
+}
+.tp-perf-card--sold-out .tp-perf-card__image {
+  opacity: 0.72;
+  transition: opacity 0.2s ease;
+}
+.tp-perf-card--sold-out .tp-perf-card__qty {
+  opacity: 0.45 !important;
+  pointer-events: none !important;
+}
+.tp-perf-card__atc-btn[disabled] {
+  background: #eae7e1 !important;
+  color: #6e685f !important;
+  border-color: #dad6ce !important;
+  opacity: 1 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
+.tp-perf-card__atc-btn[disabled] .tp-atc-icon {
+  display: none !important;
+}
+
+/* Prevent 3-variant pill text (e.g. 150 g Buy 3) from clipping on mobile */
+.tp-perf-card__variants-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.tp-perf-card__variants-grid--three .tp-variant-card-wrapper,
+.tp-perf-card__variants-grid--three .tp-variant-card {
+  min-width: 0 !important;
+}
+@media (max-width: 767px) {
+  .tp-perf-card__variants-grid--three {
+    gap: 10px 4px !important;
+  }
+  .tp-perf-card__variants-grid--three .tp-variant-card {
+    padding: 6px 2px !important;
+  }
+  .tp-perf-card__variants-grid--three .tp-variant-card .variant-name {
+    font-size: 9px !important;
+    flex-direction: column !important;
+    gap: 1px !important;
+    flex-wrap: nowrap !important;
+    white-space: normal !important;
+    line-height: 1.15 !important;
+  }
+  .tp-perf-card__variants-grid--three .tp-variant-card .variant-name span {
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.01em !important;
+  }
+  .tp-perf-card__atc-btn[disabled] {
+    font-size: 10px !important;
+    letter-spacing: 0.02em !important;
+    padding: 0 6px !important;
+  }
+}
+
+/* Restore crisp black background on active product card Add to Cart buttons */
+body .tp-perf-card .tp-perf-card__atc-btn:not([disabled]),
+body [id^="tp-recommended-"] .tp-perf-card__atc-btn:not([disabled]) {
+  background: #111111 !important;
+  background-color: #111111 !important;
+  color: #ffffff !important;
+  border-color: #111111 !important;
+}
+body .tp-perf-card .tp-perf-card__atc-btn:not([disabled]):hover,
+body [id^="tp-recommended-"] .tp-perf-card__atc-btn:not([disabled]):hover {
+  background: #222222 !important;
+  background-color: #222222 !important;
+  border-color: #222222 !important;
+}
+
+/* Prevent long single/2-col variant titles (e.g. combo cards) from overflowing on mobile */
+body .tp-perf-card .tp-perf-card__variants-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+body .tp-perf-card .tp-perf-card__variants-grid--single {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+body .tp-perf-card .tp-perf-card__variants-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+body .tp-perf-card .tp-variant-card-wrapper,
+body .tp-perf-card .tp-variant-card {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+@media (max-width: 767px) {
+  body .tp-perf-card .tp-perf-card__variants-grid:not(.tp-perf-card__variants-grid--three) .tp-variant-card {
+    padding: 8px 6px !important;
+  }
+  body .tp-perf-card .tp-perf-card__variants-grid:not(.tp-perf-card__variants-grid--three) .tp-variant-card .variant-name,
+  body .tp-perf-card .tp-perf-card__variants-grid:not(.tp-perf-card__variants-grid--three) .tp-variant-card .variant-name span {
+    white-space: normal !important;
+    flex-wrap: wrap !important;
+    line-height: 1.25 !important;
+    word-break: break-word !important;
+    text-align: center !important;
+  }
+}
