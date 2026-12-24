@@ -18604,6 +18604,8 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
           // Handlers
           handleClickAddButton (e) {
               e.preventDefault();
+              e.stopPropagation();
+              if (this.isLoading) return;
               this.state = STATES$1.LOADING;
               const formData = new FormData(this.form);
               this.addToCart(formData).then(this.handleSuccess.bind(this)).catch(this.handleError.bind(this));
@@ -18702,7 +18704,10 @@ ${expression ? 'Expression: "' + expression + '"\n\n' : ""}`, el);
           },
           // Initialization
           init () {
-              this.button.addEventListener('click', this.handleClickAddButton.bind(this));
+              if (this.button && !this.button.dataset.tpAtcBound) {
+                  this.button.dataset.tpAtcBound = '1';
+                  this.button.addEventListener('click', this.handleClickAddButton.bind(this));
+              }
           }
       };
   }
