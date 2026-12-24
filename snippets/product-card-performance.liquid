@@ -523,6 +523,21 @@
 
 
 
+    <style>
+      @media (max-width: 767px) {
+        .tp-perf-card .tp-perf-card__variants-grid--single .tp-variant-card {
+          padding: 6px 4px !important;
+        }
+        .tp-perf-card .tp-perf-card__variants-grid--single .tp-variant-card .variant-name,
+        .tp-perf-card .tp-perf-card__variants-grid--single .tp-variant-card .variant-name span {
+          font-size: clamp(8.5px, 2.3vw, 10px) !important;
+          white-space: nowrap !important;
+          flex-wrap: nowrap !important;
+          letter-spacing: -0.025em !important;
+        }
+      }
+    </style>
+
     <div class="tp-perf-card__variants-grid{% if product.variants.size == 1 %} tp-perf-card__variants-grid--single{% elsif product.variants.size == 3 %} tp-perf-card__variants-grid--three{% endif %}">
 
       {%- for variant in product.variants -%}
