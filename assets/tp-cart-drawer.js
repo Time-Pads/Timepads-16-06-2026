@@ -406,39 +406,48 @@
     var form = e.target;
     if (!form || !form.action || form.action.indexOf('/cart/add') === -1) return;
 
+    // Skip forms already handled by theme.js (product-form / Alpine productAddButtonForm) or dynamic-card
+    var isThemeHandled = form.hasAttribute('data-ajax-handled') ||
+      form.hasAttribute('data-product-form') ||
+      !!form.closest('product-form, [x-data*="productAddButtonForm"], dynamic-card');
+
+    if (isThemeHandled) return;
+
     var submitBtn = form.querySelector('[type="submit"], [name="add"], .btn--add-to-cart, [data-add-to-cart]');
     if (submitBtn) {
+      if (submitBtn.classList.contains('is-loading') || submitBtn.disabled) {
+        e.preventDefault();
+        return;
+      }
       submitBtn.classList.add('loading', 'is-loading');
     }
 
-    if (!form.hasAttribute('data-ajax-handled')) {
-      e.preventDefault();
-      var formData = new FormData(form);
-      var addUrl = form.action.indexOf('.js') !== -1 ? form.action : (getRoot() + 'cart/add.js');
+    e.preventDefault();
+    var formData = new FormData(form);
+    var addUrl = form.action.indexOf('.js') !== -1 ? form.action : (getRoot() + 'cart/add.js');
 
-      fetch(addUrl, {
-        method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' }
+    fetch(addUrl, {
+      method: 'POST',
+      body: formData,
+      headers: { Accept: 'application/json' }
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('Add to cart failed');
+        return res.json();
       })
-        .then(function (res) {
-          if (!res.ok) throw new Error('Add to cart failed');
-          return res.json();
-        })
-        .then(function () {
-          window.tpRefreshCartDrawer({ open: true });
-        })
-        .catch(function (err) {
-          console.error(err);
-        })
-        .finally(function () {
-          if (submitBtn) {
-            submitBtn.classList.remove('loading', 'is-loading');
-            submitBtn.disabled = false;
-          }
-          clearAllButtonLoaders();
-        });
-    }
+      .then(function () {
+        window.tpRefreshCartDrawer({ open: true });
+      })
+      .catch(function (err) {
+        console.error(err);
+      })
+      .finally(function () {
+        if (submitBtn) {
+          submitBtn.classList.remove('loading', 'is-loading');
+          submitBtn.disabled = false;
+        }
+        clearAllButtonLoaders();
+      });
   }, true);
 
   /* ── THEME EVENTS ── */
