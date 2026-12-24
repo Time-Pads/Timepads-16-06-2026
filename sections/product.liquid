@@ -1673,9 +1673,11 @@ decoding="async"
 {%- when 'Count-Down' -%}
 <div id="ewck-countdown-timer-block" {{ block.shopify_attributes }}></div>
 {%- when 'Shipping-text' -%}
+{%- unless product.id == 10257025139003 or product.id == 10170209993019 or product.handle == 'menstrual-cup' or product.handle == 'period-pain-relief-cream' -%}
 <div class="shipping-text" {{ block.shopify_attributes }}>
 Taxes & <a href="{{ block.settings.shipping_text_url }}">Shipping</a> calculated at checkout.
 </div>
+{%- endunless -%}
 {%- when 'description-product' -%}
 {%- assign authored_description = product.description | strip -%}
 {%- capture full_description -%}
