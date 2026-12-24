@@ -63,6 +63,11 @@ assign rating_count = product.metafields.reviews.rating_count.value | default: p
 {%- endif -%}
 {%- comment -%} â”€â”€ ALL scoped styles in ONE block at the top â”€â”€ {%- endcomment -%}
 {% style %}
+/* Combo offer product-page cleanup */
+.product-section.tp-combo-offer-product .product__block__title {
+  padding-bottom: 0 !important;
+}
+
 /* Badge */
 .badge-bestseller {
 display: inline-flex;
@@ -1055,11 +1060,15 @@ height: 6rem !important;
 {%- liquid
 assign current_variant = product.selected_or_first_available_variant
 assign padding_top = section.settings.padding_top
+assign tp_hide_combo_checkout_shipping = false
+if product.handle contains 'buy-48-pads-get-6-pads-free' or product.handle contains 'buy-30-pads-get-7-pads-free'
+assign tp_hide_combo_checkout_shipping = true
+endif
 if section.settings.product_breadcrumbs
 assign padding_top = padding_top | divided_by: 2
 endif
 -%}
-<div class="product-section section-padding {{ section.settings.bg }}"
+<div class="product-section section-padding {{ section.settings.bg }}{% if tp_hide_combo_checkout_shipping %} tp-combo-offer-product{% endif %}"
 data-product-handle="{{ product.handle }}"
 data-section-id="{{ section.id }}"
 data-section-type="product"
@@ -1673,7 +1682,7 @@ decoding="async"
 {%- when 'Count-Down' -%}
 <div id="ewck-countdown-timer-block" {{ block.shopify_attributes }}></div>
 {%- when 'Shipping-text' -%}
-{%- unless product.id == 10257025139003 or product.id == 10170209993019 or product.handle == 'menstrual-cup' or product.handle == 'period-pain-relief-cream' -%}
+{%- unless tp_hide_combo_checkout_shipping or product.id == 10257025139003 or product.id == 10170209993019 or product.handle == 'menstrual-cup' or product.handle == 'period-pain-relief-cream' -%}
 <div class="shipping-text" {{ block.shopify_attributes }}>
 Taxes & <a href="{{ block.settings.shipping_text_url }}">Shipping</a> calculated at checkout.
 </div>
