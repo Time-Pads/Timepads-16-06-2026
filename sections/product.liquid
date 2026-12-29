@@ -1801,7 +1801,9 @@ Experience fast, gentle comfort with our herbal Period Cramp Relief Cream. Made 
 {%- if block.settings.title != blank -%}
 <div class="product__block__text" style="--PB:{{ block.settings.padding_bottom }}px;" {{ block.shopify_attributes }}>
 {%- assign block_text = block.settings.title | strip_html | strip -%}
-{%- if bundle_title != blank and block_text == 'Sanitary pads for everyday period care.' -%}
+{%- if block_text == 'Sanitary pads for everyday period care.' and product.metafields.custom.short_info_product.value != blank -%}
+<p>{{ product.metafields.custom.short_info_product.value | escape }}</p>
+{%- elsif bundle_title != blank and block_text == 'Sanitary pads for everyday period care.' -%}
 <p>{{ bundle_contents | escape }}</p>
 {%- else -%}
 {{ block.settings.title }}
