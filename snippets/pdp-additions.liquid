@@ -498,27 +498,43 @@
       </svg>
     </summary>
     <div class="pdp-accordion-content" style="padding: 10px 15px;">
+      {%- assign faq_questions = product.metafields.custom.product_faq_questions.value -%}
+      {%- assign faq_answers = product.metafields.custom.product_faq_answers.value -%}
       <div class="faq-accordion-group">
-        <div class="faq-accordion" style="border-bottom: 1px solid #eee; padding: 10px 0;">
-          <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700;">{{ q1 }}</h4>
-          <p style="margin: 0; font-size: 13px; color: #555;">{{ a1 }}</p>
-        </div>
-        <div class="faq-accordion" style="border-bottom: 1px solid #eee; padding: 10px 0;">
-          <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700;">{{ q2 }}</h4>
-          <p style="margin: 0; font-size: 13px; color: #555;">{{ a2 }}</p>
-        </div>
-        <div class="faq-accordion" style="border-bottom: 1px solid #eee; padding: 10px 0;">
-          <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700;">{{ q3 }}</h4>
-          <p style="margin: 0; font-size: 13px; color: #555;">{{ a3 }}</p>
-        </div>
-        <div class="faq-accordion" style="border-bottom: 1px solid #eee; padding: 10px 0;">
-          <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700;">{{ q4 }}</h4>
-          <p style="margin: 0; font-size: 13px; color: #555;">{{ a4 }}</p>
-        </div>
-        <div class="faq-accordion" style="padding: 10px 0 0 0;">
-          <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700;">{{ q5 }}</h4>
-          <p style="margin: 0; font-size: 13px; color: #555;">{{ a5 }}</p>
-        </div>
+        {%- if faq_questions != blank and faq_questions.size > 0 -%}
+          {%- for q in faq_questions -%}
+            {%- assign ans = faq_answers[forloop.index0] -%}
+            {%- if q != blank -%}
+              <div class="faq-accordion" style="{% unless forloop.last %}border-bottom: 1px solid #eee; padding: 10px 0;{% else %}padding: 10px 0 0 0;{% endunless %}">
+                <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700;">{{ q | escape }}</h4>
+                {%- if ans != blank -%}
+                  <p style="margin: 0; font-size: 13px; color: #555;">{{ ans | escape }}</p>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          <div class="faq-accordion" style="border-bottom: 1px solid #eee; padding: 10px 0;">
+            <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700;">{{ q1 }}</h4>
+            <p style="margin: 0; font-size: 13px; color: #555;">{{ a1 }}</p>
+          </div>
+          <div class="faq-accordion" style="border-bottom: 1px solid #eee; padding: 10px 0;">
+            <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700;">{{ q2 }}</h4>
+            <p style="margin: 0; font-size: 13px; color: #555;">{{ a2 }}</p>
+          </div>
+          <div class="faq-accordion" style="border-bottom: 1px solid #eee; padding: 10px 0;">
+            <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700;">{{ q3 }}</h4>
+            <p style="margin: 0; font-size: 13px; color: #555;">{{ a3 }}</p>
+          </div>
+          <div class="faq-accordion" style="border-bottom: 1px solid #eee; padding: 10px 0;">
+            <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700;">{{ q4 }}</h4>
+            <p style="margin: 0; font-size: 13px; color: #555;">{{ a4 }}</p>
+          </div>
+          <div class="faq-accordion" style="padding: 10px 0 0 0;">
+            <h4 style="margin: 0 0 6px 0; font-size: 14px; font-weight: 700;">{{ q5 }}</h4>
+            <p style="margin: 0; font-size: 13px; color: #555;">{{ a5 }}</p>
+          </div>
+        {%- endif -%}
       </div>
     </div>
   </details>
