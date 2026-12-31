@@ -89,10 +89,10 @@
         "tab_UbehUd": {
           "type": "tab",
           "settings": {
-            "collection": "period-pads-cotton",
+            "collection": "overnight-sanitary-pads",
             "header_image": "shopify://shop_images/Cuddle_7.avif",
             "header_title": "Ultra cuddle",
-            "collection_url": "shopify://collections/period-pads-cotton",
+            "collection_url": "shopify://collections/overnight-sanitary-pads",
             "coming_soon_text": "",
             "badge_color": "#ff4a4a"
           }
