@@ -8,7 +8,9 @@
   assign animation_anchor = "[data-section-id='" | append: section.id | append: "']"
 -%}
 
-{% if section.settings.show_content or section.settings.kicker != blank or section.settings.show_title %}
+{%- if page.handle == 'grievance-redressal-policy' and page.content == blank -%}
+  {%- render 'tp-grievance-redressal-policy' -%}
+{%- elsif section.settings.show_content or section.settings.kicker != blank or section.settings.show_title -%}
   <section class="page__template section-padding {{ section.settings.text_color }} {{ section.settings.bg }}"
     data-section-id="{{ section.id }}"
     data-section-type="page"
@@ -47,7 +49,7 @@
       </div>
     </div>
   </section>
-{% endif %}
+{%- endif -%}
 
 {% schema %}
 {
