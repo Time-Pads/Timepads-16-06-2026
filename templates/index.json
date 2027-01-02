@@ -30,8 +30,8 @@
       "type": "static-hero-banner",
       "name": "Static Hero Banner",
       "settings": {
-        "image": "shopify://shop_images/Desktop-banner-02_1.jpg",
-        "mobile_image": "shopify://shop_images/Mobile-banner_2.jpg",
+        "image": "shopify://shop_images/Desktop-banner....jpg",
+        "mobile_image": "shopify://shop_images/Mobile-banner......jpg",
         "link": "shopify://collections/all",
         "padding_top": 0,
         "padding_bottom": 0,
